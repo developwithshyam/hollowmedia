@@ -1,26 +1,325 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-void: #08060d;
+  --color-deep: #100b1c;
+  --color-aubergine: #1b1030;
+  --color-shadow-violet: #301456;
+  --color-dark-violet: #54218f;
+  --color-electric: #7134b8;
+  --color-soft-violet: #9656d8;
+  --color-lavender: #c29af2;
+  --color-silver: #777180;
+  --color-pearl: #d9d3e2;
+  --color-lime: #a4d76b;
+  --color-holo-pink: #e1b5ff;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  color-scheme: dark;
+
+  /* Reusable gradient recipes */
+  --gradient-deep-void: linear-gradient(135deg, #08060d 0%, #100b1c 55%, #1b1030 100%);
+  --gradient-violet-atmosphere: radial-gradient(
+    ellipse,
+    rgba(113, 52, 184, 0.22) 0%,
+    rgba(16, 11, 28, 0.05) 55%,
+    transparent 75%
+  );
+  --gradient-subtle-violet: linear-gradient(135deg, #301456 0%, #54218f 50%, #100b1c 100%);
+  --gradient-dark-surface: linear-gradient(180deg, #100b1c 0%, #08060d 100%);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.75rem;
+    background-color: #08060d;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (min-width: 768px) {
+    html {
+      scroll-padding-top: 5.5rem;
+    }
+  }
+
+  body {
+    background-color: #08060d;
+    color: #d9d3e2;
+    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: #c29af2;
+    color: #08060d;
+  }
+
+  :focus-visible {
+    outline: 2px solid #c29af2;
+    outline-offset: 3px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 88rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .container-x {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .container-x {
+      padding-inline: 3.5rem;
+    }
+  }
+
+  .display {
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: 0.94;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  /*
+   * Micro-label in the manner of a museum index: monospace, uppercase and
+   * wrapped in parentheses — `( SELECTED WORK )`. Used for every section
+   * eyebrow so the editorial language stays consistent across the site.
+   */
+  .eyebrow {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45em;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #d9d3e2;
+  }
+
+  .eyebrow::before {
+    content: "(";
+    color: #c29af2;
+  }
+
+  .eyebrow::after {
+    content: ")";
+    color: #c29af2;
+  }
+
+  @media (min-width: 768px) {
+    .eyebrow {
+      font-size: 12px;
+    }
+  }
+}
+
+/* Liquid-metal type: a vertical pearl → lavender → violet sheen. */
+.metal-text {
+  background-image: linear-gradient(
+    180deg,
+    #f3edfb 0%,
+    #d9d3e2 24%,
+    #c29af2 50%,
+    #9656d8 70%,
+    #d9d3e2 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Framed media panel (the browser-window treatment used for featured work) */
+.media-frame {
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.06) inset,
+    0 60px 120px -50px rgba(0, 0, 0, 0.95);
+}
+
+/* Fine film grain over the whole page */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* Pointer glow: only on fine pointers, and never for reduced motion. */
+.cursor-glow {
+  display: none;
+}
+
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .cursor-glow {
+    display: block;
+  }
+}
+
+/* Seamless marquee */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 46s linear infinite;
+}
+
+.marquee-track.is-slow {
+  animation-duration: 64s;
+}
+
+.marquee-track.is-reverse {
+  animation-direction: reverse;
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Very slow float for the hero artwork */
+.hero-float {
+  animation: hero-float 12s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes hero-float {
+  0%,
+  100% {
+    transform: translate3d(0, -0.6%, 0);
+  }
+  50% {
+    transform: translate3d(0, 0.6%, 0);
+  }
+}
+
+/* Slow float for the suspended service objects */
+.object-float {
+  animation: object-float 11s ease-in-out infinite;
+  will-change: transform;
+}
+
+.object-float.is-alt {
+  animation-duration: 13s;
+  animation-delay: -4s;
+}
+
+@keyframes object-float {
+  0%,
+  100% {
+    transform: translate3d(0, -1.4%, 0) rotate(-0.6deg);
+  }
+  50% {
+    transform: translate3d(0, 1.4%, 0) rotate(0.6deg);
+  }
+}
+
+/* Dotted globe: a CSS 3D dot-matrix land mask. It sways gently around
+   Africa/Europe rather than spinning a full turn, so the dot-matrix always
+   reads as a globe and never bores through an empty ocean hemisphere. */
+.globe {
+  container-type: size;
+  perspective: 1100px;
+}
+
+.globe-turn {
+  transform-style: preserve-3d;
+  animation: globe-turn 24s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes globe-turn {
+  0%,
+  100% {
+    transform: rotateX(7deg) rotateY(-26deg);
+  }
+  50% {
+    transform: rotateX(7deg) rotateY(26deg);
+  }
+}
+
+.globe-dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1.15cqw;
+  height: 1.15cqw;
+  margin-left: -0.575cqw;
+  margin-top: -0.575cqw;
+  border-radius: 9999px;
+  transform: translate3d(
+    calc(var(--x) * 44cqw),
+    calc(var(--y) * 44cqw),
+    calc(var(--z) * 44cqw)
+  );
+  backface-visibility: hidden;
+}
+
+/* Scroll indicator travelling dot */
+.scroll-dot {
+  animation: scroll-dot 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  will-change: transform;
+}
+
+@keyframes scroll-dot {
+  0% {
+    transform: translate(-50%, 0);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  70% {
+    transform: translate(-50%, 2.25rem);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(-50%, 2.25rem);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .marquee-track,
+  .hero-float,
+  .scroll-dot,
+  .object-float,
+  .globe-turn {
+    animation: none !important;
+  }
 }
