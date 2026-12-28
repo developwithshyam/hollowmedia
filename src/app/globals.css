@@ -3,6 +3,7 @@
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: var(--font-space-grotesk), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), "Instrument Serif", Georgia, "Times New Roman", serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --color-void: #08060d;
@@ -176,6 +177,121 @@
   }
 }
 
+/*
+ * Pinned statement — the track is 3.5 viewports tall and its sticky stage
+ * pins for the middle 2.5 viewports while `--p` runs 0 → 1. Timings mirror the
+ * reference timeline in CSS: every word starts dim (0.3) and brightens one by
+ * one (0.5s each, staggered 0.3s desktop / 0.07s mobile), then the studio marks
+ * fade up (+30px, 1.2s) and the CTA follows (+20px, 0.8s). The scroll handler
+ * only writes `--p` and two visibility flags, never per-element styles.
+ */
+.statement-track {
+  --p: 0;
+  --stagger: 0.3;
+  --total: calc((var(--n) - 1) * var(--stagger) + 2);
+  --marks-start: calc((var(--n) - 1) * var(--stagger) + 0.1);
+  --cta-start: calc((var(--n) - 1) * var(--stagger) + 0.7);
+}
+
+.statement-word {
+  opacity: calc(
+    0.3 +
+      0.7 *
+      clamp(0, calc((var(--p) * var(--total) - var(--i) * var(--stagger)) / 0.5), 1)
+  );
+}
+
+.statement-marks {
+  visibility: hidden;
+  --raw: clamp(0, calc((var(--p) * var(--total) - var(--marks-start)) / 1.2), 1);
+  --enter: calc(var(--raw) * (2 - var(--raw)));
+  opacity: var(--enter);
+  transform: translate3d(0, calc((1 - var(--enter)) * 30px), 0);
+}
+
+.statement-cta {
+  visibility: hidden;
+  --raw: clamp(0, calc((var(--p) * var(--total) - var(--cta-start)) / 0.8), 1);
+  --enter: calc(var(--raw) * (2 - var(--raw)));
+  opacity: var(--enter);
+  transform: translate3d(0, calc((1 - var(--enter)) * 20px), 0);
+}
+
+.statement-track[data-marks] .statement-marks,
+.statement-track[data-cta] .statement-cta {
+  visibility: visible;
+}
+
+/*
+ * Pinned work deck — a stack of cards scrubbed by scroll. Work.tsx writes
+ * each card's transform/opacity from scroll progress; CSS only defines the
+ * geometry. The track is `1 viewport + (N - 1) steps` tall, and its sticky
+ * stage pins for the duration of the steps so every card gets a full
+ * viewport of scroll to slide out and hand over to the next one.
+ */
+.work-track {
+  --work-step: 78svh;
+  height: calc(100svh + (var(--work-count) - 1) * var(--work-step));
+}
+
+.work-stage {
+  height: 100svh;
+}
+
+.work-card {
+  grid-area: 1 / 1;
+  width: min(92vw, 1240px, 135svh);
+  aspect-ratio: 1.78;
+  transform-origin: center;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+@media (max-width: 767px) {
+  .work-track {
+    --work-step: 66svh;
+  }
+
+  .work-card {
+    width: min(88vw, 460px);
+    aspect-ratio: 1.25;
+  }
+}
+
+/* Soft violet glow along the left edge, echoing the reference's fixed aurora
+   but scoped to the pinned stage so the hero stays untouched. */
+.statement-aurora {
+  position: absolute;
+  top: 22%;
+  left: -35%;
+  width: 70%;
+  height: 55%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse 120% 90% at 0 50%,
+    rgba(160, 74, 230, 0.46) 0%,
+    rgba(132, 44, 196, 0.24) 42%,
+    transparent 70%
+  );
+  filter: blur(90px);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .statement-track {
+    --stagger: 0.07;
+  }
+
+  .statement-aurora {
+    top: 22%;
+    left: 5%;
+    width: 90%;
+    height: 38%;
+    filter: blur(60px);
+  }
+}
+
 /* Seamless marquee */
 .marquee-track {
   display: flex;
@@ -321,5 +437,21 @@
   .object-float,
   .globe-turn {
     animation: none !important;
+  }
+
+  .statement-track {
+    height: auto;
+    --p: 1 !important;
+  }
+
+  .statement-stage {
+    position: relative;
+    height: auto;
+    min-height: 100svh;
+  }
+
+  .statement-marks,
+  .statement-cta {
+    visibility: visible !important;
   }
 }

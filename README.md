@@ -3,10 +3,11 @@
 **Ideas beyond the ordinary.**
 
 The marketing site for Hollow Media — an independent creative and digital
-studio. Built as an immersive editorial flow (hero → capability ticker → intro →
-featured work → services → principles → approach → about → statement → contact)
-plus dedicated Work and Contact pages and detail pages for each concept study,
-set in an infinite dark violet void filled with chrome and glass sculpture.
+studio. Built as an immersive editorial flow (hero → pinned brand
+statement → capability ticker → featured work → services → principles →
+approach → about → statement → contact) plus dedicated Work and Contact pages
+and detail pages for each project, set in an infinite dark violet void
+filled with chrome and glass sculpture.
 
 ## Stack
 
@@ -17,8 +18,9 @@ set in an infinite dark violet void filled with chrome and glass sculpture.
 - Lucide icons
 - `next/image` with AVIF/WebP output
 
-Typography: Space Grotesk (display), Inter (body), JetBrains Mono (labels),
-loaded via `next/font/google`.
+Typography: Space Grotesk (display), Inter (body), JetBrains Mono (labels) and
+Instrument Serif (the pinned brand statement), loaded via
+`next/font/google`.
 
 ## Getting started
 
@@ -36,9 +38,9 @@ Copy `.env.example` to `.env.local` to configure the site.
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Hero, ticker, intro, featured work, services, principles, approach, about, statement, contact |
-| `/work` | Full work index — concept study grid plus a compact index table |
-| `/work/[slug]` | Concept study detail pages (statically generated from `src/lib/projects.ts`) |
+| `/` | Hero, pinned brand statement, ticker, featured work, services, principles, approach, about, statement, contact |
+| `/work` | Full work index — project grid plus a compact index table |
+| `/work/[slug]` | Project detail pages (statically generated from `src/lib/projects.ts`) |
 | `/contact` | Standalone project enquiry page (same form as the home contact section) |
 | `/api/contact` | Contact form delivery (webhook or Resend) |
 | `/sitemap.xml`, `/robots.txt` | Generated from `NEXT_PUBLIC_SITE_URL` |
@@ -47,7 +49,7 @@ Content lives in `src/lib/`:
 
 - `site.ts` — name, metadata, metadata line, navigation, CTA, contact email and social links (env-driven)
 - `services.ts` — the five service categories
-- `projects.ts` — conceptual case studies; replace or extend with real work
+- `projects.ts` — selected projects (brand identity, packaging, campaigns, illustration, print)
 - `principles.ts` — the nine studio principles shown in the tilted card wall
 - `process.ts` — the four-stage approach
 - `toolbox.ts` — tool names for the toolbox marquee
@@ -55,9 +57,10 @@ Content lives in `src/lib/`:
 
 ## Original artwork
 
-Every visual on the site is an original procedural render created for Hollow
-Media — no stock photography. Assets live in `public/assets/` as optimized
-WebP files and are produced by the scripts in `scripts/`:
+Site visuals are original procedural renders created for Hollow Media — no
+stock photography. Assets live in `public/assets/` as optimized WebP files and
+are produced by the scripts in `scripts/` (project covers live in
+`public/assets/projects/`):
 
 ```bash
 node scripts/render-art.mjs     # render masters + optimize into public/assets
@@ -84,18 +87,12 @@ locations or numeric results. In place of the usual agency proof blocks:
 - the tilted card wall shows **studio principles** rather than testimonials;
 - the About section shows **honest descriptors** (`01 Studio`, `05 Disciplines`,
   `∞ Directions`, `360° Perspective`) rather than invented metrics;
-- the Work section and `/work/[slug]` pages are **concept studies** — illustrative
-  projects created to explore possible directions, clearly labelled as not
-  client engagements;
-- the /work index lists those studies rather than invented award wins.
-
-Replace `PROJECTS` in `src/lib/projects.ts` with real case studies when
-available.
+- the /work index lists real selected projects rather than invented award wins.
 
 ## Design language
 
 The layout follows a floating-pill navigation, full-bleed hero, capability
-marquee ticker, browser-frame featured work stack, staggered service cards,
+marquee ticker, pinned scroll-driven project deck, staggered service cards,
 tilted principles wall, numbered approach timeline, stats/globe/toolbox bands,
 cinematic statement and large-wordmark footer — a familiar studio-site flow
 rebuilt with Hollow Media's own art direction: near-black void backgrounds,
@@ -109,13 +106,14 @@ monospace label utility classes (`.eyebrow`), `.metal-text`, `.media-frame`,
 `prefers-reduced-motion` throughout; a violet cursor glow appears only on
 fine-pointer devices and is hidden for reduced motion.
 
-## Concept studies
+## Selected work
 
-The work section and `/work/[slug]` pages are **concept studies** — illustrative
-projects created to explore possible directions. They are clearly labelled as
-not client engagements, and no real clients, awards or results are implied.
-Replace `PROJECTS` in `src/lib/projects.ts` with real case studies when
-available.
+The home Work section is a pinned scroll-driven deck: each project card
+advances from a stacked depth behind the lead card as you scroll, then exits
+downward, matching the card-by-card effect of a horizontal case-study deck.
+All 14 projects live in `src/lib/projects.ts` and also power `/work` and
+`/work/[slug]`. Reduced-motion users get a static project grid instead of the
+deck.
 
 ## Contact form delivery
 

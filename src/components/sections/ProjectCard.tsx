@@ -32,9 +32,7 @@ export default function ProjectCard({
             className="pointer-events-none absolute inset-0 bg-linear-to-t from-void/55 via-transparent to-transparent"
             aria-hidden="true"
           />
-          <span className="absolute right-4 top-4 rounded-full border border-white/15 bg-void/40 px-3 py-1 text-[10px] uppercase tracking-[0.22em] text-pearl/70 backdrop-blur-md">
-            Concept
-          </span>
+
           <div
             className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-white/[0.06] transition-[box-shadow] duration-500 group-hover:ring-lavender/40"
             aria-hidden="true"
@@ -44,8 +42,7 @@ export default function ProjectCard({
         <div className="mt-5 flex items-start justify-between gap-6 md:mt-6">
           <div>
             <p className="text-[10px] uppercase tracking-[0.26em] text-lavender/80 md:text-[11px]">
-              {project.category}{" "}
-              <span className="text-pearl/35">· Concept study</span>
+              {project.category}
             </p>
             <h3 className="display mt-2 text-[clamp(1.6rem,2.4vw,2.35rem)] uppercase leading-none tracking-[-0.02em] text-pearl">
               {project.title}

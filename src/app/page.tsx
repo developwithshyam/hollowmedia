@@ -17,15 +17,16 @@ export const metadata: Metadata = {
 
 /**
  * Home flow, top to bottom:
- * hero → capability marquee → brand statement → featured work → services →
- * principles → approach → about (stats, globe, toolbox) → statement → contact.
+ * hero → pinned brand statement → capability marquee → featured work →
+ * services → principles → approach → about (stats, globe, toolbox) → statement
+ * → contact.
  */
 export default function Home() {
   return (
     <>
       <Hero art={<HeroArt />} />
-      <Ticker />
       <Intro />
+      <Ticker />
       <Work />
       <Services />
       <Principles />

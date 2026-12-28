@@ -20,11 +20,11 @@ export async function generateMetadata({
   const project = getProject(slug);
 
   if (!project) {
-    return { title: "Concept study not found" };
+    return { title: "Project not found" };
   }
 
-  const title = `${project.title} — Concept Study`;
-  const description = `${project.summary} A concept study by Hollow Media — illustrative work, not a client engagement.`;
+  const title = `${project.title} — Work`;
+  const description = `${project.summary} A selected project from Hollow Media.`;
 
   return {
     title,
@@ -84,7 +84,7 @@ function MetaList({ project, horizontal }: { project: Project; horizontal?: bool
           Status
         </dt>
         <dd className="mt-2 text-[15px] text-pearl/80">
-          Concept study — Not a client engagement
+          Selected project
         </dd>
       </div>
     </dl>
@@ -122,7 +122,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
             All work
           </Link>
           <span className="rounded-full border border-white/15 bg-void/40 px-3 py-1 text-[10px] uppercase tracking-[0.22em] text-pearl/60">
-            Concept study
+            Selected work
           </span>
         </div>
 
@@ -156,7 +156,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
                 />
               </div>
               <p className="mt-4 text-[10px] uppercase tracking-[0.24em] text-pearl/40">
-                Concept study — illustrative project, not a client engagement.
+                Selected work — Hollow Media.
               </p>
             </div>
             <aside className="lg:col-span-4 lg:col-start-9">
@@ -182,7 +182,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
               />
             </div>
             <p className="mt-4 text-[10px] uppercase tracking-[0.24em] text-pearl/40">
-              Concept study — illustrative project, not a client engagement.
+              Selected work — Hollow Media.
             </p>
             <aside className="mt-10 border-t border-white/[0.07] pt-8">
               <MetaList project={project} horizontal />
@@ -251,7 +251,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
         >
           <div>
             <p className="text-[10px] uppercase tracking-[0.26em] text-pearl/35">
-              Next concept study
+              Next project
             </p>
             <p className="display mt-3 text-[clamp(1.6rem,3vw,2.6rem)] uppercase text-pearl transition-colors duration-300 group-hover:text-lavender">
               {next.title}

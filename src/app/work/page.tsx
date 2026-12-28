@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, Info } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Eyebrow from "@/components/ui/Eyebrow";
 import ActionLink from "@/components/ui/ActionLink";
 import Reveal from "@/components/motion/Reveal";
 import ProjectCard from "@/components/sections/ProjectCard";
 import { PROJECTS } from "@/lib/projects";
 
-const TITLE = "Work — Concept Studies";
+const TITLE = "Work — Selected Projects";
 const DESCRIPTION =
-  "Selected concept studies from Hollow Media — illustrative brand, digital, film and technology directions exploring what could exist next.";
+  "Selected work from Hollow Media — brand identities, packaging, campaigns, illustration and print projects.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -77,16 +77,6 @@ export default function WorkPage() {
           </div>
         </div>
 
-        <Reveal delay={0.1}>
-          <p className="mt-10 flex items-start gap-3 border-t border-white/[0.07] pt-5 text-[10px] uppercase tracking-[0.22em] text-pearl/40 md:text-[11px]">
-            <Info className="mt-px h-4 w-4 shrink-0 text-lavender/60" strokeWidth={1.5} aria-hidden="true" />
-            <span>
-              Concept studies — illustrative projects created to explore possible
-              directions. Not client engagements, and no real clients or results
-              are implied.
-            </span>
-          </p>
-        </Reveal>
 
         <div className="mt-14 grid gap-x-8 gap-y-16 md:mt-20 md:grid-cols-2 lg:gap-x-10">
           {PROJECTS.map((project, index) => (
@@ -109,7 +99,7 @@ export default function WorkPage() {
               {`( Index )`}
             </h2>
             <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-pearl/30">
-              {`${String(PROJECTS.length).padStart(2, "0")} concept studies`}
+              {`${String(PROJECTS.length).padStart(2, "0")} projects`}
             </span>
           </div>
           <ol>

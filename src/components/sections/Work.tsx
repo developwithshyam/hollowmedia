@@ -1,153 +1,296 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Info } from "lucide-react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type Ref,
+} from "react";
+import { m, useMotionValueEvent, useScroll } from "motion/react";
+import { ArrowUpRight } from "lucide-react";
 import Eyebrow from "@/components/ui/Eyebrow";
 import ActionLink from "@/components/ui/ActionLink";
 import Reveal from "@/components/motion/Reveal";
-import { getProject, type Project } from "@/lib/projects";
-import { cn } from "@/lib/cn";
+import ProjectCard from "@/components/sections/ProjectCard";
+import { PROJECTS, type Project } from "@/lib/projects";
 
-function requireProject(slug: string): Project {
-  const project = getProject(slug);
-  if (!project) throw new Error(`Missing concept study: ${slug}`);
-  return project;
+const TOTAL = PROJECTS.length;
+
+/**
+ * The stack geometry below is fitted to the reference deck:
+ * - the front card sits centred (scale 1); each card behind shrinks by a
+ *   geometric falloff and peeks `peek` px higher;
+ * - as scroll advances one step, the front card drops out of the stage on a
+ *   power ease-in while every other card advances one depth continuously.
+ */
+const MAX_DEPTH = 5;
+const SCALE_FLOOR = 0.179;
+const SCALE_FALLOFF = 0.855;
+const EXIT_EASE = 2.6;
+
+function cardTags(project: Project) {
+  const category = project.category.toLowerCase();
+  return [
+    project.category,
+    ...project.discipline.filter(
+      (item) => !category.includes(item.toLowerCase())
+    ),
+  ].slice(0, 3);
 }
 
-/** Featured stack — the lead studies, in the order they appear on the home page. */
-const FEATURED = ["nocturne", "parallax", "afterimage", "orbital", "signal-noise"];
-
-function FeaturedCard({ project, index }: { project: Project; index: number }) {
-  const landscape = project.orientation === "landscape";
-
+function WorkHeading() {
   return (
-    <Link href={`/work/${project.slug}`} className="group block">
-      <div className="media-frame rounded-[1.4rem] border border-white/[0.08] bg-deep/70 p-1.5 backdrop-blur-sm transition-colors duration-500 group-hover:border-lavender/30 md:p-2.5">
-        <div className="flex items-center justify-between gap-4 px-2.5 py-2 md:px-3 md:py-2.5">
-          <div className="flex items-center gap-1.5" aria-hidden="true">
-            <span className="h-2 w-2 rounded-full bg-pearl/15" />
-            <span className="h-2 w-2 rounded-full bg-pearl/15" />
-            <span className="h-2 w-2 rounded-full bg-lavender/50" />
+    <div className="container-x">
+      <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+        <div className="lg:col-span-8">
+          <Reveal>
+            <Eyebrow>Featured work</Eyebrow>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <h2
+              id="work-heading"
+              className="display mt-6 text-[clamp(2.7rem,6.4vw,6rem)] uppercase text-pearl"
+            >
+              Good things
+              <br />
+              in the <span className="metal-text">void.</span>
+            </h2>
+          </Reveal>
+        </div>
+        <div className="lg:col-span-4 lg:pb-2">
+          <Reveal delay={0.16}>
+            <p className="max-w-xs border-l border-lavender/25 pl-5 text-[15px] leading-[1.75] text-pearl/60 md:text-[16px]">
+              Every project begins with a different possibility.
+            </p>
+          </Reveal>
+          <Reveal delay={0.22}>
+            <ActionLink href="/work" variant="ghost" className="mt-7">
+              See all work
+            </ActionLink>
+          </Reveal>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function DeckCard({
+  project,
+  index,
+  active,
+  cardRef,
+}: {
+  project: Project;
+  index: number;
+  active: boolean;
+  cardRef: Ref<HTMLDivElement>;
+}) {
+  return (
+    <div
+      ref={cardRef}
+      className="work-card"
+      style={{ zIndex: TOTAL - index }}
+      aria-hidden={active ? undefined : true}
+    >
+      <Link
+        href={`/work/${project.slug}`}
+        tabIndex={active ? 0 : -1}
+        className="group relative block h-full w-full overflow-hidden rounded-[1.1rem] bg-deep shadow-[0_48px_120px_-42px_rgba(0,0,0,0.95)] outline-none focus-visible:ring-2 focus-visible:ring-lavender focus-visible:ring-offset-2 focus-visible:ring-offset-void md:rounded-[1.35rem]"
+      >
+        <Image
+          src={project.image.src}
+          alt={project.image.alt}
+          fill
+          sizes="(min-width: 768px) 1240px, 92vw"
+          quality={85}
+          priority={index === 0}
+          className="object-cover transition-transform duration-[1600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]"
+        />
+        <div
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(8,6,13,0.86)_0%,rgba(8,6,13,0.38)_42%,rgba(8,6,13,0.04)_72%,transparent_100%)]"
+          aria-hidden="true"
+        />
+
+        <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 md:p-8 lg:p-10">
+          <div className="min-w-0">
+            <h3 className="display text-[clamp(1.55rem,3.7vw,3.7rem)] uppercase leading-[0.92] text-pearl">
+              {project.title}
+            </h3>
+            <ul
+              className="mt-3.5 flex flex-wrap gap-1.5 md:mt-5 md:gap-2"
+              aria-label="Disciplines"
+            >
+              {cardTags(project).map((tag) => (
+                <li
+                  key={tag}
+                  className="rounded-full border border-white/15 bg-void/35 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-pearl/80 backdrop-blur-md md:px-3 md:text-[10px]"
+                >
+                  {tag}
+                </li>
+              ))}
+            </ul>
           </div>
-          <span className="truncate font-mono text-[10px] uppercase tracking-[0.08em] text-pearl/35">
-            {`( /work/${project.slug} )`}
-          </span>
-          <ArrowUpRight
-            className="h-4 w-4 shrink-0 text-pearl/40 transition-colors duration-500 group-hover:text-lavender"
-            strokeWidth={1.75}
+          <span
+            className="mb-1 hidden h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/20 bg-void/30 text-pearl backdrop-blur-md transition-colors duration-500 group-hover:border-lavender group-hover:bg-lavender group-hover:text-void sm:flex"
             aria-hidden="true"
-          />
+          >
+            <ArrowUpRight
+              className="h-5 w-5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              strokeWidth={1.5}
+            />
+          </span>
         </div>
 
         <div
-          className={cn(
-            "relative overflow-hidden rounded-[1rem] bg-void",
-            landscape
-              ? "aspect-[16/10] md:aspect-[16/9]"
-              : "aspect-[4/5] sm:aspect-[4/3] lg:aspect-[5/4]"
-          )}
-        >
-          <Image
-            src={project.image.src}
-            alt={project.image.alt}
-            fill
-            sizes="(min-width: 1024px) 88vw, 100vw"
-            quality={85}
-            className="object-cover transition-transform duration-[1600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.045]"
-          />
-          <div
-            className="pointer-events-none absolute inset-0 bg-linear-to-t from-void via-void/25 via-35% to-transparent to-70%"
-            aria-hidden="true"
-          />
-
-          <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-6 p-5 md:p-8">
-            <div className="min-w-0">
-              <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-lavender/85 md:text-[11px]">
-                {`( ${String(index + 1).padStart(2, "0")} — ${project.category} )`}
-              </p>
-              <h3 className="display mt-3 text-[clamp(1.8rem,4.4vw,4rem)] uppercase leading-[0.92] text-pearl">
-                {project.title}
-              </h3>
-              <p className="mt-3 hidden max-w-[34rem] text-[14px] leading-relaxed text-pearl/60 md:block md:text-[15px]">
-                {project.tagline}
-              </p>
-            </div>
-            <span
-              className="mb-1 hidden h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/20 bg-void/30 text-pearl backdrop-blur-md transition-colors duration-500 group-hover:border-lavender group-hover:bg-lavender group-hover:text-void md:flex"
-              aria-hidden="true"
-            >
-              <ArrowUpRight
-                className="h-5 w-5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                strokeWidth={1.5}
-              />
-            </span>
-          </div>
-
-          <div
-            className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-white/[0.06]"
-            aria-hidden="true"
-          />
-        </div>
-      </div>
-    </Link>
+          className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-white/[0.08]"
+          aria-hidden="true"
+        />
+      </Link>
+    </div>
   );
 }
 
 export default function Work() {
-  const projects = FEATURED.map(requireProject);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const [active, setActive] = useState(0);
+  const [reduced, setReduced] = useState(false);
 
-  return (
-    <section id="work" className="relative bg-void pb-24 pt-20 md:pb-36 md:pt-28">
-      <div className="container-x">
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-8">
-            <Reveal>
-              <Eyebrow>Featured work</Eyebrow>
-            </Reveal>
-            <Reveal delay={0.08}>
-              <h2 className="display mt-6 text-[clamp(2.7rem,6.4vw,6rem)] uppercase text-pearl">
-                Good things
-                <br />
-                in the <span className="metal-text">void.</span>
-              </h2>
-            </Reveal>
-          </div>
-          <div className="lg:col-span-4 lg:pb-2">
-            <Reveal delay={0.16}>
-              <p className="max-w-xs border-l border-lavender/25 pl-5 text-[15px] leading-[1.75] text-pearl/60 md:text-[16px]">
-                Every project begins with a different possibility.
-              </p>
-            </Reveal>
-            <Reveal delay={0.22}>
-              <ActionLink href="/work" variant="ghost" className="mt-7">
-                See all work
-              </ActionLink>
-            </Reveal>
-          </div>
-        </div>
+  const { scrollYProgress } = useScroll({
+    target: trackRef,
+    offset: ["start start", "end end"],
+  });
 
-        <Reveal delay={0.1}>
-          <p className="mt-10 flex items-start gap-3 border-t border-white/[0.07] pt-5 text-[10px] uppercase tracking-[0.22em] text-pearl/40 md:text-[11px]">
-            <Info className="mt-px h-4 w-4 shrink-0 text-lavender/60" strokeWidth={1.5} aria-hidden="true" />
-            <span>
-              Concept studies — illustrative projects created to explore possible
-              directions. Not client engagements.
-            </span>
-          </p>
-        </Reveal>
+  const sync = useCallback((progress: number) => {
+    const cards = cardRefs.current;
+    const first = cards[0];
+    if (!first) return;
 
-        <div className="mt-14 space-y-14 md:mt-20 md:space-y-20">
-          {projects.map((project, index) => (
-            <Reveal key={project.slug} delay={0.05}>
-              <div
-                className={cn(
-                  "lg:w-[88%]",
-                  index % 2 === 0 ? "lg:mr-auto" : "lg:ml-auto"
-                )}
-              >
-                <FeaturedCard project={project} index={index} />
-              </div>
+    const cardH = first.offsetHeight;
+    const vh = window.innerHeight;
+    const peek = Math.min(18, Math.max(10, vh * 0.02));
+    const exitDist = Math.max(2 * cardH - peek, vh);
+    const p = Math.max(0, Math.min(1, progress)) * (TOTAL - 1);
+    const nextActive = Math.round(p);
+
+    for (let i = 0; i < cards.length; i += 1) {
+      const el = cards[i];
+      if (!el) continue;
+
+      const d = i - p;
+      let y: number;
+      let s: number;
+      let o: number;
+      let hidden = false;
+
+      if (d >= 0) {
+        const depth = Math.min(d, MAX_DEPTH);
+        s = SCALE_FLOOR + (1 - SCALE_FLOOR) * Math.pow(SCALE_FALLOFF, depth);
+        y = -(cardH / 2) * (1 - s) - peek * depth;
+        hidden = d > MAX_DEPTH;
+        o = hidden ? 0 : 1;
+      } else {
+        const t = Math.min(-d, 1);
+        s = 1;
+        y = exitDist * Math.pow(t, EXIT_EASE);
+        o = t >= 1 ? 0 : 1;
+      }
+
+      el.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0) scale(${s.toFixed(4)})`;
+      el.style.opacity = String(o);
+      el.style.visibility = hidden ? "hidden" : "visible";
+      el.style.pointerEvents = i === nextActive ? "auto" : "none";
+    }
+
+    setActive((prev) => (prev === nextActive ? prev : nextActive));
+  }, []);
+
+  useMotionValueEvent(scrollYProgress, "change", (value) => {
+    if (reduced) return;
+    sync(value);
+  });
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const apply = () => setReduced(mq.matches);
+    apply();
+    mq.addEventListener("change", apply);
+    return () => mq.removeEventListener("change", apply);
+  }, []);
+
+  useEffect(() => {
+    if (reduced) return;
+    sync(scrollYProgress.get());
+    const onResize = () => sync(scrollYProgress.get());
+    window.addEventListener("resize", onResize);
+    window.addEventListener("load", onResize);
+    return () => {
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("load", onResize);
+    };
+  }, [reduced, scrollYProgress, sync]);
+
+  if (reduced) {
+    return (
+      <section
+        id="work"
+        aria-labelledby="work-heading"
+        className="relative bg-void pb-24 pt-20 md:pb-36 md:pt-28"
+      >
+        <WorkHeading />
+        <div className="container-x mt-14 grid gap-x-8 gap-y-14 sm:grid-cols-2 md:mt-20 lg:grid-cols-3">
+          {PROJECTS.map((project, index) => (
+            <Reveal key={project.slug} delay={(index % 3) * 0.06}>
+              <ProjectCard project={project} />
             </Reveal>
           ))}
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section
+      id="work"
+      aria-labelledby="work-heading"
+      className="relative bg-void pb-12 pt-20 md:pb-16 md:pt-28"
+    >
+      <WorkHeading />
+
+      <div
+        ref={trackRef}
+        className="work-track relative mt-10 w-full md:mt-14"
+        style={{ "--work-count": TOTAL } as CSSProperties}
+      >
+        <div className="work-stage sticky top-0 isolate grid w-full place-items-center overflow-hidden">
+          {PROJECTS.map((project, index) => (
+            <DeckCard
+              key={project.slug}
+              project={project}
+              index={index}
+              active={active === index}
+              cardRef={(node) => {
+                cardRefs.current[index] = node;
+              }}
+            />
+          ))}
+
+          <div className="pointer-events-none absolute inset-x-0 bottom-4 z-50 flex flex-col items-center gap-2.5 md:bottom-6">
+            <div className="relative h-px w-28 overflow-hidden bg-white/15 md:w-36">
+              <m.div
+                style={{ scaleX: scrollYProgress }}
+                className="absolute inset-0 origin-left bg-lavender"
+                aria-hidden="true"
+              />
+            </div>
+            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-pearl/55">
+              {`${String(active + 1).padStart(2, "0")} / ${String(TOTAL).padStart(2, "0")}`}
+            </span>
+          </div>
         </div>
       </div>
     </section>
