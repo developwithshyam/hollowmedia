@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Hero from "@/components/sections/Hero";
-import HeroArt from "@/components/art/HeroArt";
 import Ticker from "@/components/ui/Ticker";
 import Intro from "@/components/sections/Intro";
 import Work from "@/components/sections/Work";
@@ -24,7 +23,7 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
-      <Hero art={<HeroArt />} />
+      <Hero />
       <Intro />
       <Ticker />
       <Work />
