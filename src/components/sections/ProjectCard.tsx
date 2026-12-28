@@ -16,7 +16,7 @@ export default function ProjectCard({
       <Link href={`/work/${project.slug}`} className="group block">
         <div
           className={cn(
-            "relative overflow-hidden rounded-md bg-deep",
+            "relative overflow-hidden rounded-[1.25rem] bg-deep",
             project.orientation === "portrait" ? "aspect-[4/5]" : "aspect-[16/10]"
           )}
         >
@@ -41,13 +41,13 @@ export default function ProjectCard({
 
         <div className="mt-5 flex items-start justify-between gap-6 md:mt-6">
           <div>
-            <p className="text-[10px] uppercase tracking-[0.26em] text-lavender/80 md:text-[11px]">
+            <p className="label text-lavender/80">
               {project.category}
             </p>
             <h3 className="display mt-2 text-[clamp(1.6rem,2.4vw,2.35rem)] uppercase leading-none tracking-[-0.02em] text-pearl">
               {project.title}
             </h3>
-            <p className="mt-3 max-w-[34rem] text-[14px] leading-relaxed text-pearl/55 md:text-[15px]">
+            <p className="mt-3 max-w-[34rem] text-[14px] leading-relaxed text-pearl/65 md:text-[15px]">
               {project.tagline}
             </p>
           </div>

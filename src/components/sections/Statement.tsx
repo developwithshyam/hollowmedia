@@ -74,7 +74,7 @@ export default function Statement() {
                 <m.span
                   className={[
                     "block will-change-transform",
-                    line.accent ? "text-lavender" : "",
+                    line.accent ? "metal-text" : "",
                   ].join(" ")}
                   variants={{
                     hidden: { y: "106%" },
@@ -98,7 +98,7 @@ export default function Statement() {
             className="mt-10 flex items-center gap-4"
           >
             <span className="h-px w-10 bg-pearl/30" aria-hidden="true" />
-            <span className="text-[10px] uppercase tracking-[0.3em] text-pearl/55 md:text-[11px]">
+            <span className="label text-pearl/55">
               Hollow Media
             </span>
           </m.div>

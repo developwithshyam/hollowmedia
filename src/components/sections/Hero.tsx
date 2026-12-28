@@ -116,7 +116,7 @@ export default function Hero({ art }: { art: ReactNode }) {
 
             <m.div variants={fadeUp} className="mt-9 flex flex-wrap items-center gap-3">
               <a href="#work" className={buttonClass("primary")}>
-                <span>Explore Our Work</span>
+                <span>Explore our work</span>
                 <ArrowDown
                   className="h-4 w-4 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/btn:translate-y-0.5"
                   strokeWidth={1.75}
@@ -124,7 +124,7 @@ export default function Hero({ art }: { art: ReactNode }) {
                 />
               </a>
               <a href="#contact" className={buttonClass("ghost")}>
-                <span>Start a Project</span>
+                <span>Start a project</span>
                 <ArrowUpRight
                   className="h-4 w-4 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
                   strokeWidth={1.75}
@@ -150,9 +150,7 @@ export default function Hero({ art }: { art: ReactNode }) {
         >
           <div className="flex items-center justify-between gap-6 border-t border-white/[0.08] py-5 md:py-6">
             <ScrollIndicator className="hidden sm:flex" />
-            <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-pearl/40 md:text-[11px]">
-              {`( ${site.metaLine} )`}
-            </p>
+            <Eyebrow className="text-pearl/40">{site.metaLine}</Eyebrow>
           </div>
         </m.div>
       </m.div>

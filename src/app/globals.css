@@ -97,6 +97,47 @@
     text-wrap: balance;
   }
 
+  /* Title tiers: every section heading uses the same voice and rhythm. */
+  .page-title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(2.75rem, 9vw, 8.2rem);
+    line-height: 0.9;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+    text-transform: uppercase;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(2.6rem, 6vw, 5.8rem);
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+    text-transform: uppercase;
+  }
+
+  .sub-title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(2rem, 3.8vw, 3.6rem);
+    line-height: 0.95;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+    text-transform: uppercase;
+  }
+
+  /* Single micro-label voice: mono, 11px, uppercase, 0.08em tracking. */
+  .label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
   /*
    * Micro-label in the manner of a museum index: monospace, uppercase and
    * wrapped in parentheses — `( SELECTED WORK )`. Used for every section
@@ -145,13 +186,6 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-}
-
-/* Framed media panel (the browser-window treatment used for featured work) */
-.media-frame {
-  box-shadow:
-    0 1px 0 0 rgba(255, 255, 255, 0.06) inset,
-    0 60px 120px -50px rgba(0, 0, 0, 0.95);
 }
 
 /* Fine film grain over the whole page */
@@ -255,6 +289,39 @@
   .work-card {
     width: min(88vw, 460px);
     aspect-ratio: 1.25;
+  }
+}
+
+/* Gentle drift for the principles wall, and a slow breath for the contact
+   aurora — both are ambient only and disabled for reduced motion. */
+.card-drift {
+  animation: card-drift 12s ease-in-out infinite;
+}
+
+@keyframes card-drift {
+  0%,
+  100% {
+    transform: translate3d(0, -3px, 0);
+  }
+  50% {
+    transform: translate3d(0, 3px, 0);
+  }
+}
+
+.contact-aurora {
+  animation: contact-aurora 14s ease-in-out infinite;
+  transform-origin: 75% 20%;
+}
+
+@keyframes contact-aurora {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
   }
 }
 
@@ -435,7 +502,9 @@
   .hero-float,
   .scroll-dot,
   .object-float,
-  .globe-turn {
+  .globe-turn,
+  .card-drift,
+  .contact-aurora {
     animation: none !important;
   }
 

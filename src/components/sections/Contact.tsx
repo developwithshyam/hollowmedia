@@ -4,6 +4,7 @@ import Eyebrow from "@/components/ui/Eyebrow";
 import Reveal from "@/components/motion/Reveal";
 import ContactForm from "./ContactForm";
 import { site } from "@/lib/site";
+import { SERVICES } from "@/lib/services";
 import { cn } from "@/lib/cn";
 
 function isDeliveryConfigured() {
@@ -45,7 +46,7 @@ export default function Contact({ standalone = false }: { standalone?: boolean }
           className="scale-110 object-cover opacity-40 blur-2xl"
         />
         <div className="absolute inset-0 bg-linear-to-b from-void via-void/70 to-void" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_75%_20%,rgba(113,52,184,0.25),transparent_70%)]" />
+        <div className="contact-aurora absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_75%_20%,rgba(113,52,184,0.25),transparent_70%)]" />
       </div>
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-white/10 to-transparent"
@@ -59,14 +60,7 @@ export default function Contact({ standalone = false }: { standalone?: boolean }
               <Eyebrow>Start something</Eyebrow>
             </Reveal>
             <Reveal delay={0.08}>
-              <Heading
-                className={cn(
-                  "display mt-6 uppercase text-pearl",
-                  standalone
-                    ? "text-[clamp(2.7rem,6.4vw,6rem)]"
-                    : "text-[clamp(2.7rem,5.4vw,5.2rem)]"
-                )}
-              >
+              <Heading className="section-title mt-6 text-pearl">
                 What shall we create?
               </Heading>
             </Reveal>
@@ -77,14 +71,30 @@ export default function Contact({ standalone = false }: { standalone?: boolean }
               </p>
             </Reveal>
 
+            <Reveal delay={0.18}>
+              <div className="mt-10 border-t border-white/[0.07] pt-6">
+                <Eyebrow>What we make</Eyebrow>
+                <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2">
+                  {SERVICES.map((service) => (
+                    <li key={service.id}>
+                      <a
+                        href={`/#${service.id}`}
+                        className="text-[14px] text-pearl/65 transition-colors duration-300 hover:text-lavender"
+                      >
+                        {service.name}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+
             {site.email || site.socials.length > 0 ? (
               <Reveal delay={0.2}>
                 <div className="mt-10 border-t border-white/[0.07] pt-6">
                   {site.email ? (
                     <>
-                      <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-pearl/35">
-                        {`( Prefer email? )`}
-                      </p>
+                      <Eyebrow>Prefer email?</Eyebrow>
                       <a
                         href={`mailto:${site.email}`}
                         className="mt-3 inline-flex items-center gap-1.5 break-all text-[15px] text-lavender transition-colors duration-300 hover:text-pearl"
@@ -107,7 +117,7 @@ export default function Contact({ standalone = false }: { standalone?: boolean }
                             href={social.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-[11px] uppercase tracking-[0.22em] text-pearl/50 transition-colors duration-300 hover:text-lavender"
+                            className="label text-pearl/55 transition-colors duration-300 hover:text-lavender"
                           >
                             {social.label}
                           </a>

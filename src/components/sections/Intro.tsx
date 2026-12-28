@@ -73,7 +73,7 @@ export default function Intro() {
         <div className="relative flex w-full max-w-[1400px] flex-col items-center justify-center gap-8 px-6 py-10 max-[768px]:pb-[30px] max-[500px]:gap-5 max-[500px]:px-4 max-[500px]:pb-5 max-[500px]:pt-0 md:px-12">
           <h2
             id="intro-heading"
-            className="max-w-[1000px] text-center font-serif text-[88px] leading-[1.1] tracking-[-0.02em] text-white max-[768px]:text-[32px] max-[768px]:leading-[1.25] max-[500px]:text-[30px]"
+            className="max-w-[1000px] text-center font-serif text-[88px] leading-[1.1] tracking-[-0.02em] text-pearl max-[768px]:text-[32px] max-[768px]:leading-[1.25] max-[500px]:text-[30px]"
           >
             <span className="sr-only">{STATEMENT}</span>
             <span aria-hidden="true">
@@ -101,7 +101,7 @@ export default function Intro() {
                       strokeWidth={1.5}
                       aria-hidden="true"
                     />
-                    <span className="font-serif text-[1.35rem] leading-none tracking-[-0.01em] text-white md:text-[1.85rem]">
+                    <span className="font-serif text-[1.35rem] leading-none tracking-[-0.01em] text-pearl md:text-[1.85rem]">
                       {label}
                     </span>
                   </div>
@@ -111,7 +111,7 @@ export default function Intro() {
 
             <div className="statement-cta mt-10 flex justify-center max-[768px]:mt-7 max-[500px]:mt-5">
               <a href="#about" className={buttonClass("ghost")}>
-                <span>About Us</span>
+                <span>About us</span>
                 <ArrowRight
                   className="h-4 w-4 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/btn:translate-x-0.5"
                   strokeWidth={1.75}

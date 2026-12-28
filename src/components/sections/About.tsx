@@ -40,7 +40,7 @@ export default function About() {
         aria-hidden="true"
       />
       <span
-        className="pointer-events-none absolute -bottom-[0.15em] left-1/2 -translate-x-1/2 select-none whitespace-nowrap font-display text-[22vw] font-semibold uppercase leading-none tracking-[-0.04em] text-white/[0.018]"
+        className="pointer-events-none absolute -bottom-[0.15em] left-1/2 -translate-x-1/2 select-none whitespace-nowrap font-display text-[22vw] font-semibold uppercase leading-none tracking-[-0.04em] text-pearl/[0.03]"
         aria-hidden="true"
       >
         Hollow
@@ -53,7 +53,7 @@ export default function About() {
               <Eyebrow>About Hollow</Eyebrow>
             </Reveal>
             <Reveal delay={0.08}>
-              <h2 className="display mt-6 text-[clamp(2.7rem,6vw,5.8rem)] uppercase text-pearl">
+              <h2 className="section-title mt-6 text-pearl">
                 We don&rsquo;t fit inside the box.
               </h2>
             </Reveal>
@@ -77,7 +77,7 @@ export default function About() {
             </Reveal>
             <Reveal delay={0.32}>
               <ActionLink href="/#services" variant="ghost" className="mt-10">
-                Explore Our Services
+                Explore our services
               </ActionLink>
             </Reveal>
           </div>
@@ -88,7 +88,7 @@ export default function About() {
               alt="Twisted metallic ribbon sculpture with a glass sphere suspended in a dark violet void"
               sizes="(min-width: 1024px) 30vw, (min-width: 640px) 60vw, 100vw"
               aspect="aspect-[4/5]"
-              caption="Fig. 02 — Form, suspended"
+              caption="Form, suspended"
             />
           </div>
         </div>
@@ -96,13 +96,11 @@ export default function About() {
         <dl className="mt-20 grid grid-cols-2 gap-x-6 gap-y-10 border-y border-white/[0.08] py-10 md:mt-28 md:py-12 lg:grid-cols-4">
           {STATS.map((stat, index) => (
             <Reveal key={stat.label} delay={index * 0.06}>
-              <dt className="font-mono text-[11px] uppercase tracking-[0.08em] text-lavender/80">
-                {`( ${stat.label} )`}
-              </dt>
+              <dt className="eyebrow text-lavender/80">{stat.label}</dt>
               <dd className="display mt-3 text-[clamp(2.6rem,5vw,4.6rem)] leading-none text-pearl">
                 {stat.value}
               </dd>
-              <dd className="mt-4 max-w-[15rem] text-[14px] leading-[1.65] text-pearl/50">
+              <dd className="mt-4 max-w-[15rem] text-[14px] leading-[1.65] text-pearl/55">
                 {stat.note}
               </dd>
             </Reveal>
@@ -115,7 +113,7 @@ export default function About() {
               <Eyebrow>Available worldwide</Eyebrow>
             </Reveal>
             <Reveal delay={0.08}>
-              <h3 className="display mt-5 text-[clamp(2.1rem,4vw,3.6rem)] uppercase text-pearl">
+              <h3 className="sub-title mt-5 text-pearl">
                 No fixed coordinates.
               </h3>
             </Reveal>
@@ -144,16 +142,16 @@ export default function About() {
           <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
             <div>
               <Reveal>
-                <Eyebrow>Everyday&rsquo;s toolbox</Eyebrow>
+                <Eyebrow>Everyday toolbox</Eyebrow>
               </Reveal>
               <Reveal delay={0.08}>
-                <h3 className="display mt-5 text-[clamp(1.9rem,3.4vw,3rem)] uppercase text-pearl">
+                <h3 className="sub-title mt-5 text-pearl">
                   The tools behind the work.
                 </h3>
               </Reveal>
             </div>
             <Reveal delay={0.14}>
-              <p className="max-w-xs text-[14px] leading-relaxed text-pearl/50 md:text-right">
+              <p className="max-w-xs text-[14px] leading-relaxed text-pearl/55 md:text-right">
                 A working toolkit — chosen per project, never one-size-fits-all.
               </p>
             </Reveal>

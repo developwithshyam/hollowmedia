@@ -18,8 +18,8 @@ export default function Footer() {
       <div className="container-x relative">
         <div className="grid gap-x-8 gap-y-12 py-16 md:py-20 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-lavender/80">
-              ( Let&rsquo;s talk )
+            <p className="eyebrow text-lavender/80">
+              Let&rsquo;s talk
             </p>
             <Link
               href="/contact"
@@ -47,9 +47,7 @@ export default function Footer() {
           </div>
 
           <nav aria-label="Footer navigation" className="lg:col-span-2">
-            <h2 className="font-mono text-[11px] font-normal uppercase tracking-[0.08em] text-pearl/35">
-              ( Index )
-            </h2>
+            <h2 className="eyebrow text-pearl/60">Index</h2>
             <ul className="mt-5 space-y-2.5">
               {site.navLinks.map((link) => (
                 <li key={link.href}>
@@ -74,9 +72,7 @@ export default function Footer() {
           </nav>
 
           <nav aria-label="Services" className="lg:col-span-3">
-            <h2 className="font-mono text-[11px] font-normal uppercase tracking-[0.08em] text-pearl/35">
-              ( Services )
-            </h2>
+            <h2 className="eyebrow text-pearl/60">Services</h2>
             <ul className="mt-5 space-y-2.5">
               {SERVICES.map((service) => (
                 <li key={service.id}>
@@ -92,9 +88,7 @@ export default function Footer() {
           </nav>
 
           <div className="lg:col-span-2">
-            <h2 className="font-mono text-[11px] font-normal uppercase tracking-[0.08em] text-pearl/35">
-              ( Connect )
-            </h2>
+            <h2 className="eyebrow text-pearl/60">Connect</h2>
             <ul className="mt-5 space-y-2.5">
               {site.socials.map((social) => (
                 <li key={social.label}>
@@ -142,12 +136,12 @@ export default function Footer() {
           >
             Hollow <span className="metal-text">Media</span>
           </p>
-          <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.08em] text-lavender/80 md:mt-7">
+          <p className="label mt-5 text-lavender/80 md:mt-7">
             Ideas beyond the ordinary.
           </p>
         </div>
 
-        <div className="mt-10 flex flex-col gap-3 border-t border-white/[0.06] py-6 font-mono text-[10px] uppercase tracking-[0.08em] text-pearl/40 sm:flex-row sm:items-center sm:justify-between md:mt-14">
+        <div className="label mt-10 flex flex-col gap-3 border-t border-white/[0.06] py-6 text-pearl/40 sm:flex-row sm:items-center sm:justify-between md:mt-14">
           <p>
             © <CurrentYear /> Hollow Media. All rights reserved.
           </p>

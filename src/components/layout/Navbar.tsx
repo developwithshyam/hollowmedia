@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, m } from "motion/react";
+import { AnimatePresence, m, useScroll } from "motion/react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/cn";
 import { buttonClass } from "@/components/ui/buttonStyles";
@@ -49,10 +49,21 @@ function SmartLink({
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const lastY = useRef(0);
   const pathname = usePathname();
+  const { scrollYProgress } = useScroll();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 24);
+
+      const delta = y - lastY.current;
+      if (y > 160 && delta > 6) setHidden(true);
+      else if (delta < -6 || y <= 160) setHidden(false);
+      lastY.current = y;
+    };
     const frame = window.requestAnimationFrame(onScroll);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
@@ -106,7 +117,18 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 pt-3 md:pt-5">
+      <m.div
+        aria-hidden="true"
+        style={{ scaleX: scrollYProgress }}
+        className="fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-linear-to-r from-lavender via-soft-violet to-transparent"
+      />
+      <header
+        onFocusCapture={() => setHidden(false)}
+        className={cn(
+          "fixed inset-x-0 top-0 z-50 pt-3 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:pt-5",
+          hidden && !open ? "-translate-y-[130%]" : "translate-y-0"
+        )}
+      >
         <div className="container-x">
           <div
             className={cn(
@@ -213,8 +235,8 @@ export default function Navbar() {
                         className="group flex items-baseline justify-between gap-6 py-4 font-display text-[clamp(2rem,9vw,2.75rem)] uppercase leading-none tracking-[-0.02em] text-pearl transition-colors duration-300 hover:text-lavender"
                       >
                         <span>{link.label}</span>
-                        <span className="font-mono text-[11px] tracking-[0.08em] text-lavender/60">
-                          {`( ${String(index + 1).padStart(2, "0")} )`}
+                        <span className="label text-lavender/60">
+                          {String(index + 1).padStart(2, "0")}
                         </span>
                       </SmartLink>
                     </m.li>
@@ -261,7 +283,7 @@ export default function Navbar() {
                   </div>
                 ) : null}
 
-                <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-pearl/35">
+                <p className="label text-pearl/40">
                   {site.metaLine}
                 </p>
               </m.div>

@@ -38,7 +38,7 @@ const FIELD_ORDER: ContactField[] = [
 ];
 
 const inputClass =
-  "w-full rounded-lg border border-white/10 bg-white/[0.025] px-4 py-3 text-[15px] text-pearl placeholder:text-pearl/25 transition-colors duration-300 hover:border-white/20 focus:border-lavender/60 focus:bg-white/[0.04] focus:outline-none aria-[invalid=true]:border-holo-pink/60";
+  "w-full rounded-xl border border-white/10 bg-white/[0.025] px-4 py-3 text-[15px] text-pearl placeholder:text-pearl/25 transition-colors duration-300 hover:border-white/20 focus:border-lavender/60 focus:bg-white/[0.04] focus:outline-none aria-[invalid=true]:border-holo-pink/60";
 
 function FieldShell({
   id,
@@ -59,13 +59,11 @@ function FieldShell({
     <div className={className}>
       <label
         htmlFor={id}
-        className="flex items-baseline justify-between gap-3 text-[10px] font-medium uppercase tracking-[0.24em] text-pearl/55"
+        className="flex items-baseline justify-between gap-3"
       >
-        <span>{label}</span>
+        <span className="label text-pearl/60">{label}</span>
         {optional ? (
-          <span className="text-[10px] normal-case tracking-[0.06em] text-pearl/30">
-            Optional
-          </span>
+          <span className="label text-pearl/35">Optional</span>
         ) : null}
       </label>
       <div className="mt-2">{children}</div>
@@ -256,10 +254,10 @@ export default function ContactForm({
             <span className="flex h-12 w-12 items-center justify-center rounded-full border border-lavender/40 bg-lavender/10 text-lavender">
               <Check className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
             </span>
-            <h3 className="display mt-6 text-[clamp(2rem,3.4vw,2.75rem)] uppercase text-pearl">
+            <h3 className="sub-title mt-6 text-pearl">
               Message received.
             </h3>
-            <p className="mt-4 max-w-[26rem] text-[15px] leading-[1.75] text-pearl/60">
+            <p className="mt-4 max-w-[26rem] text-[15px] leading-[1.75] text-pearl/65">
               {sentName ? `Thanks, ${sentName} — ` : "Thanks — "}
               your message is on its way to the studio. We&rsquo;ll be in touch.
             </p>
@@ -284,10 +282,10 @@ export default function ContactForm({
             <span className="flex h-12 w-12 items-center justify-center rounded-full border border-holo-pink/40 bg-holo-pink/10 text-holo-pink">
               <Mail className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
             </span>
-            <h3 className="display mt-6 text-[clamp(2rem,3.4vw,2.75rem)] uppercase text-pearl">
+            <h3 className="sub-title mt-6 text-pearl">
               Your message wasn&rsquo;t sent yet.
             </h3>
-            <p className="mt-4 max-w-[28rem] text-[15px] leading-[1.75] text-pearl/60">
+            <p className="mt-4 max-w-[28rem] text-[15px] leading-[1.75] text-pearl/65">
               {fallbackCopy[fallbackReason]}
             </p>
             {fallbackReason === "not_configured" && !contactEmail ? (
@@ -301,7 +299,7 @@ export default function ContactForm({
               {contactEmail ? (
                 <a
                   href={mailtoHref}
-                  className={buttonClass("primary", "h-11 px-5 text-[12px]")}
+                  className={buttonClass("primary", "h-11 px-5")}
                 >
                   <Mail className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                   <span>Email it instead</span>
@@ -310,7 +308,7 @@ export default function ContactForm({
               <button
                 type="button"
                 onClick={copyMessage}
-                className={buttonClass("ghost", "h-11 px-5 text-[12px]")}
+                className={buttonClass("ghost", "h-11 px-5")}
               >
                 {copyState === "copied" ? (
                   <Check className="h-4 w-4 text-lavender" strokeWidth={1.75} aria-hidden="true" />
@@ -328,7 +326,7 @@ export default function ContactForm({
               <button
                 type="button"
                 onClick={() => setStatus("idle")}
-                className="text-[12px] uppercase tracking-[0.22em] text-pearl/50 underline-offset-4 transition-colors hover:text-lavender hover:underline"
+                className="label text-pearl/55 underline-offset-4 transition-colors hover:text-lavender hover:underline"
               >
                 Back to form
               </button>
@@ -336,7 +334,7 @@ export default function ContactForm({
 
             {copyState === "error" ? (
               <label className="mt-5 w-full">
-                <span className="text-[10px] uppercase tracking-[0.24em] text-pearl/45">
+                <span className="label text-pearl/45">
                   Select and copy your message
                 </span>
                 <textarea
@@ -516,7 +514,7 @@ export default function ContactForm({
                   </>
                 ) : (
                   <>
-                    <span>Start a Conversation</span>
+                    <span>Start a conversation</span>
                     <Send className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                   </>
                 )}

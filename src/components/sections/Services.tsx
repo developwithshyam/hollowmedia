@@ -1,10 +1,72 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useRef } from "react";
+import { m, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import Eyebrow from "@/components/ui/Eyebrow";
 import Reveal from "@/components/motion/Reveal";
 import { SERVICES, type Service } from "@/lib/services";
 import { cn } from "@/lib/cn";
+
+function ServiceMedia({
+  service,
+  wide,
+  index,
+}: {
+  service: Service;
+  wide: boolean;
+  index: number;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+  const y = useTransform(scrollYProgress, [0, 1], ["-4%", "4%"]);
+
+  return (
+    <div
+      ref={ref}
+      className={cn(
+        "relative mt-5 overflow-hidden rounded-[1.25rem] bg-deep",
+        wide ? "aspect-[4/5] sm:aspect-[4/3] lg:aspect-[16/11]" : "aspect-[4/5]"
+      )}
+    >
+      <div
+        className={cn(
+          "absolute -inset-[2%]",
+          index % 2 === 1 ? "object-float is-alt" : "object-float"
+        )}
+      >
+        <m.div className="absolute inset-0" style={reduce ? undefined : { y }}>
+          <Image
+            src={service.image.src}
+            alt={service.image.alt}
+            fill
+            sizes={
+              wide
+                ? "(min-width: 1024px) 44vw, (min-width: 768px) 46vw, 100vw"
+                : "(min-width: 1024px) 30vw, (min-width: 768px) 46vw, 100vw"
+            }
+            quality={85}
+            className="object-cover transition-transform duration-[1600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"
+          />
+        </m.div>
+      </div>
+      <div
+        className="pointer-events-none absolute inset-0 bg-linear-to-t from-deep/80 via-transparent to-transparent"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-white/[0.06] transition-[box-shadow] duration-500 group-hover:ring-lavender/35"
+        aria-hidden="true"
+      />
+    </div>
+  );
+}
 
 function ServiceCard({
   service,
@@ -21,58 +83,18 @@ function ServiceCard({
     <article
       id={service.id}
       className={cn(
-        "group flex scroll-mt-28 flex-col border-t border-white/[0.08] pt-7",
+        "group flex h-full scroll-mt-28 flex-col border-t border-white/[0.08] pt-7",
         className
       )}
     >
-      <div className="flex items-baseline justify-between gap-4">
-        <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-lavender/80">
-          {`( ${service.number} )`}
-        </span>
-        <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-pearl/30">
-          {service.name.split(" ")[0]}
-        </span>
-      </div>
+      <span className="eyebrow text-lavender/80">{service.number}</span>
 
-      <div
-        className={cn(
-          "relative mt-5 overflow-hidden rounded-xl bg-deep",
-          wide ? "aspect-[4/5] sm:aspect-[4/3] lg:aspect-[16/11]" : "aspect-[4/5]"
-        )}
-      >
-        <div
-          className={cn(
-            "absolute -inset-[2%]",
-            index % 2 === 1 ? "object-float is-alt" : "object-float"
-          )}
-        >
-          <Image
-            src={service.image.src}
-            alt={service.image.alt}
-            fill
-            sizes={
-              wide
-                ? "(min-width: 1024px) 44vw, (min-width: 768px) 46vw, 100vw"
-                : "(min-width: 1024px) 30vw, (min-width: 768px) 46vw, 100vw"
-            }
-            quality={85}
-            className="object-cover transition-transform duration-[1600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"
-          />
-        </div>
-        <div
-          className="pointer-events-none absolute inset-0 bg-linear-to-t from-deep/80 via-transparent to-transparent"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-white/[0.06] transition-[box-shadow] duration-500 group-hover:ring-lavender/35"
-          aria-hidden="true"
-        />
-      </div>
+      <ServiceMedia service={service} wide={wide} index={index} />
 
       <h3 className="display mt-6 text-[clamp(1.55rem,2.2vw,2.05rem)] uppercase text-pearl transition-colors duration-500 group-hover:text-lavender">
         {service.name}
       </h3>
-      <p className="mt-3 font-display text-[1.02rem] leading-snug tracking-[-0.01em] text-lavender/90 md:text-[1.12rem]">
+      <p className="mt-3 font-display text-[1.05rem] leading-snug tracking-[-0.01em] text-lavender/90 md:text-[1.15rem]">
         {service.tagline}
       </p>
 
@@ -80,7 +102,7 @@ function ServiceCard({
         {service.items.map((item) => (
           <li
             key={item}
-            className="rounded-full border border-white/10 bg-white/[0.02] px-3 py-1.5 text-[11.5px] leading-none text-pearl/60"
+            className="rounded-full border border-white/10 bg-white/[0.02] px-3 py-1.5 text-[12px] leading-none text-pearl/65"
           >
             {item}
           </li>
@@ -89,7 +111,7 @@ function ServiceCard({
 
       <Link
         href="/contact"
-        className="mt-6 inline-flex items-center gap-2 self-start text-[12.5px] font-medium text-pearl transition-colors duration-300 hover:text-lavender"
+        className="mt-auto inline-flex items-center gap-2 self-start pt-6 text-[13px] font-medium text-pearl transition-colors duration-300 hover:text-lavender"
       >
         <span>Start a project</span>
         <ArrowUpRight
@@ -117,14 +139,14 @@ export default function Services() {
               <Eyebrow>Services &amp; expertise</Eyebrow>
             </Reveal>
             <Reveal delay={0.08}>
-              <h2 className="display mt-6 max-w-[15ch] text-[clamp(2.7rem,6vw,5.8rem)] uppercase text-pearl">
+              <h2 className="section-title mt-6 max-w-[15ch] text-pearl">
                 What we bring into existence.
               </h2>
             </Reveal>
           </div>
           <div className="lg:col-span-4 lg:pb-2">
             <Reveal delay={0.16}>
-              <p className="max-w-sm border-l border-lavender/25 pl-5 text-[15px] leading-[1.75] text-pearl/60 md:text-[16px]">
+              <p className="max-w-sm border-l border-lavender/25 pl-5 text-[15px] leading-[1.75] text-pearl/65 md:text-[16px]">
                 From the first idea to the final experience, we connect creative
                 thinking with technical execution.
               </p>
@@ -137,7 +159,7 @@ export default function Services() {
             <Reveal
               key={service.id}
               delay={(index % 3) * 0.06}
-              className={cn(index < 3 ? "lg:col-span-2" : "lg:col-span-3")}
+              className={cn("h-full", index < 3 ? "lg:col-span-2" : "lg:col-span-3")}
             >
               <ServiceCard
                 service={service}

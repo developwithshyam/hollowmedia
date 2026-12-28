@@ -20,13 +20,11 @@ export default function Globe({ className }: { className?: string }) {
         <div className="globe-turn absolute inset-0">
           {GLOBE_DOTS.map(([x, y, z], index) => {
             const tone =
-              index % 17 === 0
-                ? "bg-holo-pink/80"
-                : index % 23 === 0
-                  ? "bg-lime/70"
-                  : index % 4 === 0
-                    ? "bg-pearl/60"
-                    : "bg-lavender/75";
+              index % 11 === 0
+                ? "bg-pearl/70"
+                : index % 5 === 0
+                  ? "bg-soft-violet/80"
+                  : "bg-lavender/70";
             return (
               <span
                 key={index}

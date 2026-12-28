@@ -48,7 +48,7 @@ export default function RevealImage({
       viewport={{ once: true, margin: "0px 0px -8% 0px" }}
       transition={{ duration: 0.95, delay, ease: EASE_SOFT }}
     >
-      <div className={cn("relative overflow-hidden rounded-md bg-deep", aspect)}>
+      <div className={cn("relative overflow-hidden rounded-[1.25rem] bg-deep", aspect)}>
         <m.div
           className="absolute inset-x-0 -bottom-[8%] -top-[8%]"
           style={reduce ? undefined : { y }}
@@ -63,12 +63,12 @@ export default function RevealImage({
           />
         </m.div>
         <div
-          className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-white/[0.06]"
+          className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-white/[0.08]"
           aria-hidden="true"
         />
       </div>
       {caption ? (
-        <figcaption className="mt-4 flex items-center gap-3 text-[10px] uppercase tracking-[0.24em] text-pearl/40">
+        <figcaption className="label mt-4 flex items-center gap-3 text-pearl/45">
           <span
             className="h-1 w-1 shrink-0 rounded-full bg-lavender/70"
             aria-hidden="true"

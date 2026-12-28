@@ -61,7 +61,7 @@ export default function WorkPage() {
               <Eyebrow>Selected work</Eyebrow>
             </Reveal>
             <Reveal delay={0.08}>
-              <h1 className="display mt-6 text-[clamp(2.9rem,9vw,8.2rem)] uppercase leading-[0.9] tracking-[-0.035em] text-pearl">
+              <h1 className="page-title mt-6 text-pearl">
                 Ideas made
                 <br />
                 <span className="metal-text">real.</span>
@@ -70,13 +70,12 @@ export default function WorkPage() {
           </div>
           <div className="lg:col-span-4 lg:pb-2">
             <Reveal delay={0.14}>
-              <p className="max-w-xs border-l border-lavender/25 pl-5 text-[15px] leading-[1.75] text-pearl/60 md:text-[16px]">
+              <p className="max-w-xs border-l border-lavender/25 pl-5 text-[15px] leading-[1.75] text-pearl/65 md:text-[16px]">
                 Every project begins with a different possibility.
               </p>
             </Reveal>
           </div>
         </div>
-
 
         <div className="mt-14 grid gap-x-8 gap-y-16 md:mt-20 md:grid-cols-2 lg:gap-x-10">
           {PROJECTS.map((project, index) => (
@@ -92,13 +91,10 @@ export default function WorkPage() {
 
         <section aria-labelledby="work-index" className="mt-24 md:mt-32">
           <div className="flex items-end justify-between gap-6 border-b border-white/[0.08] pb-5">
-            <h2
-              id="work-index"
-              className="font-mono text-[11px] font-normal uppercase tracking-[0.08em] text-lavender/80"
-            >
-              {`( Index )`}
+            <h2 id="work-index" className="eyebrow">
+              Index
             </h2>
-            <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-pearl/30">
+            <span className="label text-pearl/40">
               {`${String(PROJECTS.length).padStart(2, "0")} projects`}
             </span>
           </div>
@@ -109,16 +105,16 @@ export default function WorkPage() {
                   href={`/work/${project.slug}`}
                   className="group grid grid-cols-[2rem_1fr_auto] items-center gap-4 py-5 md:grid-cols-[3rem_1.3fr_0.9fr_1.4fr_1.5rem] md:gap-6 md:py-6"
                 >
-                  <span className="font-mono text-[11px] text-lavender/60">
+                  <span className="label text-lavender/60">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <span className="display text-[clamp(1.35rem,2.6vw,2.2rem)] uppercase leading-none text-pearl transition-colors duration-300 group-hover:text-lavender">
                     {project.title}
                   </span>
-                  <span className="hidden font-mono text-[10px] uppercase tracking-[0.08em] text-pearl/40 md:block">
+                  <span className="hidden label text-pearl/45 md:block">
                     {project.category}
                   </span>
-                  <span className="hidden truncate text-[13px] text-pearl/50 md:block">
+                  <span className="hidden truncate text-[13px] text-pearl/55 md:block">
                     {project.discipline.join(" · ")}
                   </span>
                   <ArrowUpRight
@@ -134,18 +130,16 @@ export default function WorkPage() {
 
         <section className="mt-20 flex flex-col gap-8 rounded-2xl border border-white/[0.08] bg-linear-to-b from-deep to-void p-8 md:mt-28 md:flex-row md:items-end md:justify-between md:p-12">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-lavender/80">
-              ( Next )
-            </p>
-            <h2 className="display mt-4 text-[clamp(2rem,4vw,3.5rem)] uppercase text-pearl">
+            <p className="eyebrow">Next</p>
+            <h2 className="sub-title mt-4 text-pearl">
               Your project here?
             </h2>
-            <p className="mt-4 max-w-[28rem] text-[16px] leading-[1.75] text-pearl/60">
+            <p className="mt-4 max-w-[28rem] text-[16px] leading-[1.75] text-pearl/65">
               Let&rsquo;s make something that doesn&rsquo;t exist yet.
             </p>
           </div>
           <ActionLink href="/contact" className="shrink-0">
-            Start a Conversation
+            Start a conversation
           </ActionLink>
         </section>
       </div>

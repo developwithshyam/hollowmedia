@@ -21,7 +21,7 @@ export default function Principles() {
         aria-hidden="true"
       />
       <span
-        className="pointer-events-none absolute -bottom-[0.2em] left-1/2 -translate-x-1/2 select-none whitespace-nowrap font-display text-[20vw] font-semibold uppercase leading-none tracking-[-0.05em] text-white/[0.018]"
+        className="pointer-events-none absolute -bottom-[0.2em] left-1/2 -translate-x-1/2 select-none whitespace-nowrap font-display text-[20vw] font-semibold uppercase leading-none tracking-[-0.05em] text-pearl/[0.03]"
         aria-hidden="true"
       >
         Principles
@@ -33,7 +33,7 @@ export default function Principles() {
             <Eyebrow>How we think</Eyebrow>
           </Reveal>
           <Reveal delay={0.08}>
-            <h2 className="display mt-6 text-[clamp(2.5rem,6vw,5.6rem)] uppercase text-pearl">
+            <h2 className="section-title mt-6 text-pearl">
               Built on principles.*
             </h2>
           </Reveal>
@@ -53,8 +53,14 @@ export default function Principles() {
               className="w-[calc(50%_-_0.5rem)] sm:w-[15.5rem]"
             >
               <figure
-                style={{ "--rot": `${TILTS[index % TILTS.length]}deg` } as CSSProperties}
-                className="flex h-full min-h-[10.5rem] flex-col justify-between rounded-xl border border-white/10 bg-linear-to-b from-aubergine/95 to-deep p-5 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9)] transition-[rotate,translate,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-lavender/40 md:rotate-[var(--rot)] md:hover:-translate-y-1 md:hover:rotate-0"
+                style={
+                  {
+                    "--rot": `${TILTS[index % TILTS.length]}deg`,
+                    animationDelay: `${-(index % 5) * 1.7}s`,
+                    animationDuration: `${11 + (index % 4)}s`,
+                  } as CSSProperties
+                }
+                className="card-drift flex h-full min-h-[10.5rem] flex-col justify-between rounded-[1.25rem] border border-white/10 bg-linear-to-b from-aubergine/95 to-deep p-5 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9)] transition-[rotate,translate,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-lavender/40 md:rotate-[var(--rot)] md:hover:-translate-y-1 md:hover:rotate-0"
               >
                 <Asterisk
                   className="h-4 w-4 text-lavender/70"
@@ -64,8 +70,8 @@ export default function Principles() {
                 <blockquote className="mt-5 font-display text-[1.02rem] leading-[1.35] tracking-[-0.01em] text-pearl md:text-[1.12rem]">
                   {text}
                 </blockquote>
-                <figcaption className="mt-5 font-mono text-[10px] uppercase tracking-[0.08em] text-pearl/35">
-                  {`( Principle ${String(index + 1).padStart(2, "0")} )`}
+                <figcaption className="eyebrow mt-5 text-[10px] text-pearl/40">
+                  {`Principle ${String(index + 1).padStart(2, "0")}`}
                 </figcaption>
               </figure>
             </Reveal>

@@ -66,13 +66,13 @@ function MetaList({ project, horizontal }: { project: Project; horizontal?: bool
   return (
     <dl className={horizontal ? "grid gap-8 sm:grid-cols-3" : "space-y-6"}>
       <div>
-        <dt className="text-[10px] uppercase tracking-[0.26em] text-pearl/35">
+        <dt className="label text-pearl/40">
           Category
         </dt>
         <dd className="mt-2 text-[15px] text-pearl/80">{project.category}</dd>
       </div>
       <div>
-        <dt className="text-[10px] uppercase tracking-[0.26em] text-pearl/35">
+        <dt className="label text-pearl/40">
           Disciplines
         </dt>
         <dd className="mt-2 text-[15px] leading-relaxed text-pearl/80">
@@ -80,7 +80,7 @@ function MetaList({ project, horizontal }: { project: Project; horizontal?: bool
         </dd>
       </div>
       <div>
-        <dt className="text-[10px] uppercase tracking-[0.26em] text-pearl/35">
+        <dt className="label text-pearl/40">
           Status
         </dt>
         <dd className="mt-2 text-[15px] text-pearl/80">
@@ -112,7 +112,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
         <div className="flex flex-wrap items-center justify-between gap-4">
           <Link
             href="/work"
-            className="group inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.24em] text-pearl/55 transition-colors duration-300 hover:text-lavender"
+            className="group inline-flex items-center gap-2 label text-pearl/60 transition-colors duration-300 hover:text-lavender"
           >
             <ArrowLeft
               className="h-4 w-4 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-x-0.5"
@@ -121,14 +121,14 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
             />
             All work
           </Link>
-          <span className="rounded-full border border-white/15 bg-void/40 px-3 py-1 text-[10px] uppercase tracking-[0.22em] text-pearl/60">
+          <span className="rounded-full border border-white/15 bg-void/40 px-3 py-1 label text-pearl/60">
             Selected work
           </span>
         </div>
 
         <header className="mt-14 md:mt-20">
           <Eyebrow>{project.category}</Eyebrow>
-          <h1 className="display mt-5 break-words text-[clamp(2.7rem,8vw,7.5rem)] uppercase text-pearl">
+          <h1 className="page-title mt-5 break-words text-pearl">
             {project.title}
           </h1>
           <p className="mt-6 max-w-[34rem] font-display text-[clamp(1.25rem,2.2vw,1.9rem)] leading-[1.25] tracking-[-0.01em] text-lavender">
@@ -139,7 +139,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
         {isPortrait ? (
           <div className="mt-14 grid items-end gap-x-8 gap-y-10 md:mt-20 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-md bg-deep">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[1.25rem] bg-deep">
                 <Image
                   src={project.image.src}
                   alt={project.image.alt}
@@ -155,7 +155,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
                   aria-hidden="true"
                 />
               </div>
-              <p className="mt-4 text-[10px] uppercase tracking-[0.24em] text-pearl/40">
+              <p className="label mt-4 text-pearl/45">
                 Selected work — Hollow Media.
               </p>
             </div>
@@ -165,7 +165,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
           </div>
         ) : (
           <div className="mt-14 md:mt-20">
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-md bg-deep">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[1.25rem] bg-deep">
               <Image
                 src={project.image.src}
                 alt={project.image.alt}
@@ -181,7 +181,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
                 aria-hidden="true"
               />
             </div>
-            <p className="mt-4 text-[10px] uppercase tracking-[0.24em] text-pearl/40">
+            <p className="label mt-4 text-pearl/45">
               Selected work — Hollow Media.
             </p>
             <aside className="mt-10 border-t border-white/[0.07] pt-8">
@@ -191,8 +191,8 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
         )}
 
         <section className="mt-20 grid gap-x-8 gap-y-8 md:mt-28 lg:grid-cols-12">
-          <h2 className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-lavender/80 lg:col-span-4">
-            {`( Overview )`}
+          <h2 className="eyebrow text-lavender/80 lg:col-span-4">
+            Overview
           </h2>
           <div className="space-y-6 lg:col-span-7 lg:col-start-6">
             {project.overview.map((paragraph, i) => (
@@ -211,8 +211,8 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
         </section>
 
         <section className="mt-20 md:mt-28">
-          <h2 className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-lavender/80">
-            {`( Direction )`}
+          <h2 className="eyebrow text-lavender/80">
+            Direction
           </h2>
           <div className="mt-8 grid gap-x-8 gap-y-10 border-t border-white/[0.08] pt-10 md:grid-cols-3">
             {project.direction.map((item, i) => (
@@ -223,7 +223,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
                 <h3 className="mt-4 font-display text-lg font-medium tracking-[-0.01em] text-pearl">
                   {item.title}
                 </h3>
-                <p className="mt-3 text-[15px] leading-[1.75] text-pearl/60">
+                <p className="mt-3 text-[15px] leading-[1.75] text-pearl/65">
                   {item.text}
                 </p>
               </Reveal>
@@ -233,15 +233,15 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
 
         <section className="mt-20 flex flex-col gap-8 rounded-2xl border border-white/[0.08] bg-linear-to-b from-deep to-void p-8 md:mt-28 md:flex-row md:items-end md:justify-between md:p-12">
           <div>
-            <h2 className="display text-[clamp(2rem,4vw,3.5rem)] uppercase text-pearl">
+            <h2 className="sub-title text-pearl">
               Have a project in mind?
             </h2>
-            <p className="mt-4 max-w-[28rem] text-[16px] leading-[1.75] text-pearl/60">
+            <p className="mt-4 max-w-[28rem] text-[16px] leading-[1.75] text-pearl/65">
               Let&rsquo;s make something that doesn&rsquo;t exist yet.
             </p>
           </div>
           <ActionLink href="/contact" className="shrink-0">
-            Start a Conversation
+            Start a conversation
           </ActionLink>
         </section>
 
@@ -250,7 +250,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
           className="group mt-14 flex items-center justify-between gap-6 border-t border-white/[0.08] pt-8"
         >
           <div>
-            <p className="text-[10px] uppercase tracking-[0.26em] text-pearl/35">
+            <p className="eyebrow text-pearl/55">
               Next project
             </p>
             <p className="display mt-3 text-[clamp(1.6rem,3vw,2.6rem)] uppercase text-pearl transition-colors duration-300 group-hover:text-lavender">

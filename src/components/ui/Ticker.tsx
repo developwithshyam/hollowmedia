@@ -60,7 +60,7 @@ export default function Ticker({ className }: { className?: string }) {
 
       <div className="relative mt-6 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] md:mt-9">
         <div
-          className="marquee-track select-none items-center font-display text-[clamp(1.55rem,3.4vw,2.75rem)] font-medium uppercase leading-none tracking-[-0.02em] text-pearl/85"
+          className="marquee-track select-none items-center font-display text-[clamp(1.55rem,3.4vw,2.75rem)] font-medium uppercase leading-none tracking-[-0.02em] text-pearl/80"
           aria-hidden="true"
         >
           <Half />

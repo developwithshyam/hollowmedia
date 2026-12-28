@@ -51,10 +51,7 @@ function WorkHeading() {
             <Eyebrow>Featured work</Eyebrow>
           </Reveal>
           <Reveal delay={0.08}>
-            <h2
-              id="work-heading"
-              className="display mt-6 text-[clamp(2.7rem,6.4vw,6rem)] uppercase text-pearl"
-            >
+            <h2 id="work-heading" className="section-title mt-6 text-pearl">
               Good things
               <br />
               in the <span className="metal-text">void.</span>
@@ -63,7 +60,7 @@ function WorkHeading() {
         </div>
         <div className="lg:col-span-4 lg:pb-2">
           <Reveal delay={0.16}>
-            <p className="max-w-xs border-l border-lavender/25 pl-5 text-[15px] leading-[1.75] text-pearl/60 md:text-[16px]">
+            <p className="max-w-xs border-l border-lavender/25 pl-5 text-[15px] leading-[1.75] text-pearl/65 md:text-[16px]">
               Every project begins with a different possibility.
             </p>
           </Reveal>
@@ -99,7 +96,7 @@ function DeckCard({
       <Link
         href={`/work/${project.slug}`}
         tabIndex={active ? 0 : -1}
-        className="group relative block h-full w-full overflow-hidden rounded-[1.1rem] bg-deep shadow-[0_48px_120px_-42px_rgba(0,0,0,0.95)] outline-none focus-visible:ring-2 focus-visible:ring-lavender focus-visible:ring-offset-2 focus-visible:ring-offset-void md:rounded-[1.35rem]"
+        className="group relative block h-full w-full overflow-hidden rounded-[1.25rem] bg-deep shadow-[0_48px_120px_-42px_rgba(0,0,0,0.95)] outline-none focus-visible:ring-2 focus-visible:ring-lavender focus-visible:ring-offset-2 focus-visible:ring-offset-void"
       >
         <Image
           src={project.image.src}
@@ -127,7 +124,7 @@ function DeckCard({
               {cardTags(project).map((tag) => (
                 <li
                   key={tag}
-                  className="rounded-full border border-white/15 bg-void/35 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-pearl/80 backdrop-blur-md md:px-3 md:text-[10px]"
+                  className="label rounded-full border border-white/15 bg-void/35 px-2.5 py-1 text-[9px] text-pearl/80 backdrop-blur-md md:px-3 md:text-[10px]"
                 >
                   {tag}
                 </li>
@@ -287,7 +284,7 @@ export default function Work() {
                 aria-hidden="true"
               />
             </div>
-            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-pearl/55">
+            <span className="label text-pearl/55">
               {`${String(active + 1).padStart(2, "0")} / ${String(TOTAL).padStart(2, "0")}`}
             </span>
           </div>
