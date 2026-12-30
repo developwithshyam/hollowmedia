@@ -5,9 +5,7 @@ import {
   Check,
   ChevronDown,
   Copy,
-  Loader2,
-  Mail,
-  RotateCcw,
+  MessageCircle,
   Send,
 } from "lucide-react";
 import type { FormEvent, ReactNode } from "react";
@@ -16,17 +14,18 @@ import {
   BUDGET_CHOICES,
   EMPTY_CONTACT,
   SERVICE_CHOICES,
-  composeEnquiryText,
+  composeWhatsAppText,
+  whatsappHref,
   validateContact,
   type ContactErrors,
   type ContactField,
   type ContactValues,
 } from "@/lib/contact";
+import { site } from "@/lib/site";
 import { EASE_SOFT } from "@/lib/motion";
 import { buttonClass } from "@/components/ui/buttonStyles";
 
-type Status = "idle" | "submitting" | "sent" | "fallback";
-type FallbackReason = "not_configured" | "delivery_failed" | "network";
+type Status = "idle" | "sent";
 
 const FIELD_ORDER: ContactField[] = [
   "name",
@@ -77,11 +76,10 @@ function FieldShell({
 }
 
 export default function ContactForm({
-  configured,
-  contactEmail,
+  recordEnquiry = false,
 }: {
-  configured: boolean;
-  contactEmail?: string;
+  /** When a mail/webhook service is configured, keep a server-side copy. */
+  recordEnquiry?: boolean;
 }) {
   const baseId = useId();
   const reduce = useReducedMotion();
@@ -92,14 +90,13 @@ export default function ContactForm({
   const [values, setValues] = useState<ContactValues>(EMPTY_CONTACT);
   const [errors, setErrors] = useState<ContactErrors>({});
   const [status, setStatus] = useState<Status>("idle");
-  const [fallbackReason, setFallbackReason] = useState<FallbackReason>("not_configured");
   const [copyState, setCopyState] = useState<"idle" | "copied" | "error">("idle");
   const [sentName, setSentName] = useState("");
 
   const fid = (name: string) => `${baseId}-${name}`;
 
   useEffect(() => {
-    if (status === "sent" || status === "fallback") panelRef.current?.focus();
+    if (status === "sent") panelRef.current?.focus();
   }, [status]);
 
   useEffect(() => {
@@ -138,9 +135,8 @@ export default function ContactForm({
     });
   };
 
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (status === "submitting") return;
 
     const { values: cleaned, errors: nextErrors } = validateContact(values);
     if (Object.keys(nextErrors).length > 0) {
@@ -150,48 +146,22 @@ export default function ContactForm({
     }
 
     setErrors({});
-    setStatus("submitting");
+    setSentName(cleaned.name.trim().split(/\s+/)[0] ?? "");
 
-    try {
-      const response = await fetch("/api/contact", {
+    // Open WhatsApp synchronously inside the submit gesture so popup blockers
+    // allow it. The message is composed from the form in the visitor's voice.
+    window.open(whatsappHref(site.whatsapp.number, composeWhatsAppText(cleaned)), "_blank", "noopener,noreferrer");
+    setStatus("sent");
+
+    // Keep a server-side copy of the enquiry when email / webhook delivery is
+    // configured; the chat in WhatsApp stays the primary path.
+    if (recordEnquiry) {
+      void fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(cleaned),
-      });
-
-      let data: {
-        delivered?: boolean;
-        code?: string;
-        errors?: ContactErrors;
-      } = {};
-      try {
-        data = (await response.json()) as typeof data;
-      } catch {
-        data = {};
-      }
-
-      if (response.ok && data.delivered) {
-        setSentName(cleaned.name.trim().split(/\s+/)[0] ?? "");
-        setStatus("sent");
-        return;
-      }
-
-      if (response.status === 422 && data.errors) {
-        setErrors(data.errors);
-        setStatus("idle");
-        focusFirstInvalid(data.errors);
-        return;
-      }
-
-      const reason: FallbackReason =
-        response.status === 503 || data.code === "not_configured"
-          ? "not_configured"
-          : "delivery_failed";
-      setFallbackReason(reason);
-      setStatus("fallback");
-    } catch {
-      setFallbackReason("network");
-      setStatus("fallback");
+        keepalive: true,
+      }).catch(() => {});
     }
   };
 
@@ -203,17 +173,13 @@ export default function ContactForm({
     setStatus("idle");
   };
 
-  const composed = composeEnquiryText(values);
-  const mailtoHref = contactEmail
-    ? `mailto:${contactEmail}?subject=${encodeURIComponent(
-        `Project enquiry — ${values.service || "Hollow Media"}`
-      )}&body=${encodeURIComponent(composed)}`
-    : "";
+  const waText = composeWhatsAppText(values);
+  const waHref = whatsappHref(site.whatsapp.number, waText);
 
   const copyMessage = async () => {
     if (copyTimer.current) window.clearTimeout(copyTimer.current);
     try {
-      await navigator.clipboard.writeText(composed);
+      await navigator.clipboard.writeText(waText);
       setCopyState("copied");
     } catch {
       setCopyState("error");
@@ -229,16 +195,6 @@ export default function ContactForm({
     transition: { duration: 0.5, ease: EASE_SOFT },
   };
 
-  const fallbackCopy: Record<FallbackReason, string> = {
-    not_configured: contactEmail
-      ? "The enquiry form isn't connected to a delivery service in this build. Your message has been kept — send it by email instead and it will reach the studio."
-      : "The enquiry form isn't connected to a delivery service in this build, so your message hasn't been sent. Your message has been kept — copy it below and keep it safe.",
-    network:
-      "We couldn't reach the studio's server from your connection. Your message has been kept — try again, or send it by email.",
-    delivery_failed:
-      "The delivery service didn't respond, so your message wasn't sent. Your message has been kept — try again, or send it by email.",
-  };
-
   return (
     <div className="relative rounded-2xl border border-white/[0.08] bg-linear-to-b from-deep to-void p-6 md:p-8">
       <AnimatePresence mode="wait" initial={false}>
@@ -252,59 +208,27 @@ export default function ContactForm({
             className="flex min-h-[26rem] flex-col items-start justify-center outline-none"
           >
             <span className="flex h-12 w-12 items-center justify-center rounded-full border border-lavender/40 bg-lavender/10 text-lavender">
-              <Check className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+              <MessageCircle className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
             </span>
             <h3 className="sub-title mt-6 text-pearl">
-              Message received.
-            </h3>
-            <p className="mt-4 max-w-[26rem] text-[15px] leading-[1.75] text-pearl/65">
-              {sentName ? `Thanks, ${sentName} — ` : "Thanks — "}
-              your message is on its way to the studio. We&rsquo;ll be in touch.
-            </p>
-            <button
-              type="button"
-              onClick={resetForm}
-              className={buttonClass("ghost", "mt-8")}
-            >
-              <RotateCcw className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-              <span>Send another message</span>
-            </button>
-          </m.div>
-        ) : status === "fallback" ? (
-          <m.div
-            key="fallback"
-            ref={panelRef}
-            role="status"
-            tabIndex={-1}
-            {...panelMotion}
-            className="flex min-h-[26rem] flex-col items-start justify-center outline-none"
-          >
-            <span className="flex h-12 w-12 items-center justify-center rounded-full border border-holo-pink/40 bg-holo-pink/10 text-holo-pink">
-              <Mail className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
-            </span>
-            <h3 className="sub-title mt-6 text-pearl">
-              Your message wasn&rsquo;t sent yet.
+              One tap left.
             </h3>
             <p className="mt-4 max-w-[28rem] text-[15px] leading-[1.75] text-pearl/65">
-              {fallbackCopy[fallbackReason]}
+              {sentName ? `Thanks, ${sentName} — y` : "Y"}
+              our details are ready in WhatsApp, addressed to the studio. If the
+              chat didn&rsquo;t open, tap below and hit send.
             </p>
-            {fallbackReason === "not_configured" && !contactEmail ? (
-              <p className="mt-3 max-w-[28rem] text-[13px] leading-relaxed text-pearl/45">
-                No contact email is configured for this site yet — copy your
-                message and keep it safe.
-              </p>
-            ) : null}
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              {contactEmail ? (
-                <a
-                  href={mailtoHref}
-                  className={buttonClass("primary", "h-11 px-5")}
-                >
-                  <Mail className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-                  <span>Email it instead</span>
-                </a>
-              ) : null}
+              <a
+                href={waHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={buttonClass("primary", "h-11 px-5")}
+              >
+                <MessageCircle className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                <span>Open WhatsApp</span>
+              </a>
               <button
                 type="button"
                 onClick={copyMessage}
@@ -325,10 +249,10 @@ export default function ContactForm({
               </button>
               <button
                 type="button"
-                onClick={() => setStatus("idle")}
+                onClick={resetForm}
                 className="label text-pearl/55 underline-offset-4 transition-colors hover:text-lavender hover:underline"
               >
-                Back to form
+                Send another message
               </button>
             </div>
 
@@ -339,7 +263,7 @@ export default function ContactForm({
                 </span>
                 <textarea
                   readOnly
-                  value={composed}
+                  value={waText}
                   rows={6}
                   onFocus={(event) => event.currentTarget.select()}
                   className={`${inputClass} mt-2 font-sans text-[13px]`}
@@ -504,25 +428,13 @@ export default function ContactForm({
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <button
                 type="submit"
-                disabled={status === "submitting"}
                 className={buttonClass("primary", "w-full sm:w-auto")}
               >
-                {status === "submitting" ? (
-                  <>
-                    <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.75} aria-hidden="true" />
-                    <span>Sending…</span>
-                  </>
-                ) : (
-                  <>
-                    <span>Start a conversation</span>
-                    <Send className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-                  </>
-                )}
+                <span>Start a conversation</span>
+                <Send className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
               </button>
               <p className="max-w-[18rem] text-[11px] leading-relaxed text-pearl/40">
-                {configured
-                  ? "Your message is delivered straight to the studio."
-                  : "Delivery isn't connected in this preview — you'll get an email fallback if you submit."}
+                Your details open in WhatsApp, pre-filled and ready to send.
               </p>
             </div>
           </m.form>

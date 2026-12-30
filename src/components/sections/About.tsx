@@ -76,7 +76,7 @@ export default function About() {
               </p>
             </Reveal>
             <Reveal delay={0.32}>
-              <ActionLink href="/#services" variant="ghost" className="mt-10">
+              <ActionLink href="/services" variant="ghost" className="mt-10">
                 Explore our services
               </ActionLink>
             </Reveal>

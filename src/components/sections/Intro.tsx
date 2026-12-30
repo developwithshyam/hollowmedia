@@ -8,14 +8,13 @@ import {
   type CSSProperties,
 } from "react";
 import { useMotionValueEvent, useScroll } from "motion/react";
-import { ArrowRight, Asterisk } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { buttonClass } from "@/components/ui/buttonStyles";
-import { site } from "@/lib/site";
+import BrandMark from "@/components/ui/BrandMark";
 
 const STATEMENT = "The void is not empty. It\u2019s where everything begins.";
 const WORDS = STATEMENT.split(" ");
-
-const MARKS = ["Independent Creative Studio", site.metaLine];
 
 const STAGGER_DESKTOP = 0.3;
 const STAGGER_MOBILE = 0.07;
@@ -23,9 +22,10 @@ const STAGGER_MOBILE = 0.07;
 /**
  * Section 02 — the statement, rebuilt from the reference second section: a
  * centered serif passage pinned for 2.5 viewport heights while its words
- * brighten one by one from 30% to full white, then two studio marks and an
- * "About Us" pill fade up. Scroll writes a single `--p` variable; every
- * per-word opacity and the marks/CTA enter curves are resolved in CSS.
+ * brighten one by one from 30% to full white, then the Hollow Media lockup
+ * (mark, wordmark, "Media", "Void to vision") and an "About Us" pill fade up. Scroll writes a
+ * single `--p` variable; every per-word opacity and the marks/CTA enter curves
+ * are resolved in CSS.
  */
 export default function Intro() {
   const trackRef = useRef<HTMLElement>(null);
@@ -93,31 +93,29 @@ export default function Intro() {
 
           <div className="statement-partners mt-4 flex w-full flex-col items-center justify-center max-[500px]:mt-[10px]">
             <div className="statement-marks flex w-full justify-center">
-              <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-5 md:gap-x-20 md:gap-y-0">
-                {MARKS.map((label) => (
-                  <div key={label} className="flex items-center gap-3">
-                    <Asterisk
-                      className="h-7 w-7 shrink-0 text-lavender md:h-9 md:w-9"
-                      strokeWidth={1.5}
-                      aria-hidden="true"
-                    />
-                    <span className="font-serif text-[1.35rem] leading-none tracking-[-0.01em] text-pearl md:text-[1.85rem]">
-                      {label}
-                    </span>
-                  </div>
-                ))}
+              <div className="flex flex-col items-center">
+                <BrandMark className="h-32 text-pearl md:h-44" />
+                <span className="mt-2 pl-[0.15em] font-display text-[1.2rem] font-bold uppercase leading-none tracking-[0.15em] text-pearl md:mt-2.5 md:text-[1.75rem]">
+                  Hollow
+                </span>
+                <span className="mt-1 pl-[0.2em] font-display text-[0.56rem] font-semibold uppercase leading-none tracking-[0.2em] text-lavender md:mt-1.5 md:text-[0.82rem]">
+                  Media
+                </span>
+                <span className="mt-2.5 pl-[0.34em] font-display text-[0.5rem] font-medium uppercase leading-none tracking-[0.34em] text-pearl/80 md:mt-3 md:text-[0.55rem]">
+                  Void to vision
+                </span>
               </div>
             </div>
 
             <div className="statement-cta mt-10 flex justify-center max-[768px]:mt-7 max-[500px]:mt-5">
-              <a href="#about" className={buttonClass("ghost")}>
+              <Link href="/about" className={buttonClass("ghost")}>
                 <span>About us</span>
                 <ArrowRight
                   className="h-4 w-4 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/btn:translate-x-0.5"
                   strokeWidth={1.75}
                   aria-hidden="true"
                 />
-              </a>
+              </Link>
             </div>
           </div>
         </div>

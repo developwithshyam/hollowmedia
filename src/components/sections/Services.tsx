@@ -1,174 +1,220 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
-import { useRef } from "react";
-import { m, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
+import { Fragment, useRef } from "react";
+import {
+  m,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+  type Variants,
+} from "motion/react";
 import Eyebrow from "@/components/ui/Eyebrow";
-import Reveal from "@/components/motion/Reveal";
-import { SERVICES, type Service } from "@/lib/services";
-import { cn } from "@/lib/cn";
+import ServiceIcon from "@/components/ui/ServiceIcon";
+import { SERVICES } from "@/lib/services";
+import { EASE_OUT_EXPO, EASE_SOFT } from "@/lib/motion";
 
-function ServiceMedia({
-  service,
-  wide,
-  index,
-}: {
-  service: Service;
-  wide: boolean;
-  index: number;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
+const HEADING_WORDS = ["What", "we", "bring", "into", "existence."];
+
+const headerStagger: Variants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.09, delayChildren: 0.05 } },
+};
+
+const wordStagger: Variants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.055, delayChildren: 0.05 } },
+};
+
+const wordMask: Variants = {
+  hidden: { y: "115%" },
+  show: { y: "0%", transition: { duration: 0.95, ease: EASE_OUT_EXPO } },
+};
+
+const fadeUp: Variants = {
+  hidden: { opacity: 0, y: 18 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE_SOFT } },
+};
+
+const gridStagger: Variants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.075, delayChildren: 0.12 } },
+};
+
+const cardVariants: Variants = {
+  hidden: { opacity: 0, y: 46, scale: 0.96, filter: "blur(10px)" },
+  show: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    filter: "blur(0px)",
+    transition: {
+      duration: 0.85,
+      ease: EASE_OUT_EXPO,
+      staggerChildren: 0.06,
+      delayChildren: 0.08,
+    },
+  },
+};
+
+const iconVariants: Variants = {
+  hidden: { opacity: 0, scale: 0.45, rotate: -18 },
+  show: {
+    opacity: 1,
+    scale: 1,
+    rotate: 0,
+    transition: { type: "spring", stiffness: 320, damping: 18, mass: 0.7 },
+  },
+};
+
+const riseIn: Variants = {
+  hidden: { opacity: 0, y: 12 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.65, ease: EASE_SOFT } },
+};
+
+/**
+ * Section 03 — services at a glance: six compact cards, all visible within a
+ * single viewport on desktop. Each card pairs a neon icon (a glowing glyph in
+ * a dark tile with a light sweep around its border) with a number, name and
+ * one-line tagline; hover lifts the border, name and underline glow.
+ *
+ * Animation: on entering the viewport the heading words rise through a mask,
+ * the description fades up, then the cards arrive in a wave (rise, scale from
+ * 0.96, blur out) with each neon icon springing in and the text following.
+ * Scroll progress drives parallax on the background glows (slow, opposite
+ * directions), the header and the card grid, so the section gains depth as it
+ * passes through the viewport. All motion is disabled for reduced-motion.
+ */
+export default function Services() {
+  const sectionRef = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({
-    target: ref,
+    target: sectionRef,
     offset: ["start end", "end start"],
   });
-  const y = useTransform(scrollYProgress, [0, 1], ["-4%", "4%"]);
+
+  const auroraY = useTransform(scrollYProgress, [0, 1], ["-20%", "20%"]);
+  const bloomY = useTransform(scrollYProgress, [0, 1], ["24%", "-24%"]);
+  const headY = useTransform(scrollYProgress, [0, 1], ["18px", "-18px"]);
+  const gridY = useTransform(scrollYProgress, [0, 1], ["40px", "-40px"]);
 
   return (
-    <div
-      ref={ref}
-      className={cn(
-        "relative mt-5 overflow-hidden rounded-[1.25rem] bg-deep",
-        wide ? "aspect-[4/5] sm:aspect-[4/3] lg:aspect-[16/11]" : "aspect-[4/5]"
-      )}
+    <section
+      ref={sectionRef}
+      id="services"
+      aria-labelledby="services-heading"
+      className="relative overflow-hidden bg-void py-12 sm:py-16 md:py-24 lg:flex lg:min-h-[100svh] lg:items-center lg:py-16"
     >
-      <div
-        className={cn(
-          "absolute -inset-[2%]",
-          index % 2 === 1 ? "object-float is-alt" : "object-float"
-        )}
-      >
-        <m.div className="absolute inset-0" style={reduce ? undefined : { y }}>
-          <Image
-            src={service.image.src}
-            alt={service.image.alt}
-            fill
-            sizes={
-              wide
-                ? "(min-width: 1024px) 44vw, (min-width: 768px) 46vw, 100vw"
-                : "(min-width: 1024px) 30vw, (min-width: 768px) 46vw, 100vw"
-            }
-            quality={85}
-            className="object-cover transition-transform duration-[1600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"
-          />
-        </m.div>
-      </div>
-      <div
-        className="pointer-events-none absolute inset-0 bg-linear-to-t from-deep/80 via-transparent to-transparent"
+      <m.div
         aria-hidden="true"
+        style={reduce ? undefined : { y: auroraY }}
+        initial={reduce ? false : { opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 1.2, ease: EASE_SOFT }}
+        className="pointer-events-none absolute inset-x-0 top-0 h-[32rem] bg-[radial-gradient(ellipse_60%_55%_at_50%_0%,rgba(113,52,184,0.22),transparent_70%)]"
       />
-      <div
-        className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-white/[0.06] transition-[box-shadow] duration-500 group-hover:ring-lavender/35"
+      <m.div
         aria-hidden="true"
+        style={reduce ? undefined : { y: bloomY }}
+        className="pointer-events-none absolute -right-40 top-1/3 h-[26rem] w-[26rem] rounded-full bg-soft-violet/10 blur-[120px]"
       />
-    </div>
-  );
-}
 
-function ServiceCard({
-  service,
-  index,
-  wide = false,
-  className,
-}: {
-  service: Service;
-  index: number;
-  wide?: boolean;
-  className?: string;
-}) {
-  return (
-    <article
-      id={service.id}
-      className={cn(
-        "group flex h-full scroll-mt-28 flex-col border-t border-white/[0.08] pt-7",
-        className
-      )}
-    >
-      <span className="eyebrow text-lavender/80">{service.number}</span>
-
-      <ServiceMedia service={service} wide={wide} index={index} />
-
-      <h3 className="display mt-6 text-[clamp(1.55rem,2.2vw,2.05rem)] uppercase text-pearl transition-colors duration-500 group-hover:text-lavender">
-        {service.name}
-      </h3>
-      <p className="mt-3 font-display text-[1.05rem] leading-snug tracking-[-0.01em] text-lavender/90 md:text-[1.15rem]">
-        {service.tagline}
-      </p>
-
-      <ul className="mt-5 flex flex-wrap gap-2">
-        {service.items.map((item) => (
-          <li
-            key={item}
-            className="rounded-full border border-white/10 bg-white/[0.02] px-3 py-1.5 text-[12px] leading-none text-pearl/65"
+      <div className="container-x relative w-full">
+        <m.div style={reduce ? undefined : { y: headY }}>
+          <m.div
+            variants={headerStagger}
+            initial={reduce ? false : "hidden"}
+            whileInView="show"
+            viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+            className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between"
           >
-            {item}
-          </li>
-        ))}
-      </ul>
-
-      <Link
-        href="/contact"
-        className="mt-auto inline-flex items-center gap-2 self-start pt-6 text-[13px] font-medium text-pearl transition-colors duration-300 hover:text-lavender"
-      >
-        <span>Start a project</span>
-        <ArrowUpRight
-          className="h-3.5 w-3.5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-          strokeWidth={1.75}
-          aria-hidden="true"
-        />
-      </Link>
-    </article>
-  );
-}
-
-export default function Services() {
-  return (
-    <section id="services" className="relative bg-void py-24 md:py-36">
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-[38rem] bg-linear-to-b from-deep to-transparent"
-        aria-hidden="true"
-      />
-
-      <div className="container-x relative">
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-8">
-            <Reveal>
-              <Eyebrow>Services &amp; expertise</Eyebrow>
-            </Reveal>
-            <Reveal delay={0.08}>
-              <h2 className="section-title mt-6 max-w-[15ch] text-pearl">
-                What we bring into existence.
-              </h2>
-            </Reveal>
-          </div>
-          <div className="lg:col-span-4 lg:pb-2">
-            <Reveal delay={0.16}>
-              <p className="max-w-sm border-l border-lavender/25 pl-5 text-[15px] leading-[1.75] text-pearl/65 md:text-[16px]">
-                From the first idea to the final experience, we connect creative
-                thinking with technical execution.
+            <div>
+              <m.div variants={fadeUp}>
+                <Eyebrow>Services &amp; expertise</Eyebrow>
+              </m.div>
+              <m.h2
+                id="services-heading"
+                variants={wordStagger}
+                className="section-title mt-4 max-w-[16ch] text-pearl md:mt-5"
+              >
+                <span className="sr-only">What we bring into existence.</span>
+                <span aria-hidden="true">
+                  {HEADING_WORDS.map((word, index) => (
+                    <Fragment key={word}>
+                      <span className="-mb-[0.09em] inline-block overflow-hidden pb-[0.09em] align-bottom">
+                        <m.span
+                          className="inline-block will-change-transform"
+                          variants={wordMask}
+                        >
+                          {word}
+                        </m.span>
+                      </span>
+                      {index < HEADING_WORDS.length - 1 ? " " : null}
+                    </Fragment>
+                  ))}
+                </span>
+              </m.h2>
+            </div>
+            <m.div variants={fadeUp} className="lg:pb-2">
+              <p className="max-w-sm border-l border-lavender/25 pl-5 text-[15px] leading-[1.7] text-pearl/65 md:text-[16px]">
+                Six disciplines, one studio — from the first idea to the final
+                experience.
               </p>
-            </Reveal>
-          </div>
-        </div>
+            </m.div>
+          </m.div>
+        </m.div>
 
-        <div className="mt-16 grid gap-x-7 gap-y-14 md:mt-24 md:grid-cols-2 lg:grid-cols-6">
-          {SERVICES.map((service, index) => (
-            <Reveal
-              key={service.id}
-              delay={(index % 3) * 0.06}
-              className={cn("h-full", index < 3 ? "lg:col-span-2" : "lg:col-span-3")}
-            >
-              <ServiceCard
-                service={service}
-                index={index}
-                wide={index >= 3}
-              />
-            </Reveal>
-          ))}
-        </div>
+        <m.div style={reduce ? undefined : { y: gridY }}>
+          <m.div
+            variants={gridStagger}
+            initial={reduce ? false : "hidden"}
+            whileInView="show"
+            viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+            className="mt-8 grid grid-cols-2 gap-2.5 sm:gap-3 md:mt-12 md:gap-4 lg:mt-10 lg:grid-cols-3"
+          >
+            {SERVICES.map((service, index) => (
+              <m.article
+                key={service.id}
+                id={service.id}
+                variants={cardVariants}
+                className="service-card group relative flex h-full flex-col gap-3 overflow-hidden rounded-2xl border border-white/[0.08] bg-linear-to-b from-white/[0.035] to-white/[0.012] p-4 transition-colors duration-500 hover:border-lavender/35 sm:gap-4 sm:p-5"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <m.span variants={iconVariants} className="inline-flex">
+                    <ServiceIcon
+                      name={service.icon}
+                      delay={index * 0.4}
+                      className="h-10 w-10 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 sm:h-12 sm:w-12 md:h-14 md:w-14"
+                    />
+                  </m.span>
+                  <m.span variants={riseIn} className="label text-pearl/35">
+                    {service.number}
+                  </m.span>
+                </div>
+
+                <div>
+                  <m.h3
+                    variants={riseIn}
+                    className="display text-[0.98rem] uppercase leading-[1.05] text-pearl transition-colors duration-500 group-hover:text-lavender sm:text-[1.2rem] md:text-[1.5rem]"
+                  >
+                    {service.name}
+                  </m.h3>
+                  <m.p
+                    variants={riseIn}
+                    className="mt-1.5 text-[11.5px] leading-[1.5] text-pearl/60 sm:mt-2 sm:text-[13px] md:text-[14px]"
+                  >
+                    {service.tagline}
+                  </m.p>
+                </div>
+
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-transparent via-lavender/70 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                />
+              </m.article>
+            ))}
+          </m.div>
+        </m.div>
       </div>
     </section>
   );

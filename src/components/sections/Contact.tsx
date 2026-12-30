@@ -4,9 +4,11 @@ import Eyebrow from "@/components/ui/Eyebrow";
 import Reveal from "@/components/motion/Reveal";
 import ContactForm from "./ContactForm";
 import { site } from "@/lib/site";
+import { whatsappHref } from "@/lib/contact";
 import { SERVICES } from "@/lib/services";
 import { cn } from "@/lib/cn";
 
+/** Mirrors the API route: is there a webhook / email service to record to? */
 function isDeliveryConfigured() {
   const webhook = process.env.CONTACT_WEBHOOK_URL?.trim();
   const resend =
@@ -22,7 +24,6 @@ function isDeliveryConfigured() {
  * single `h1`.
  */
 export default function Contact({ standalone = false }: { standalone?: boolean }) {
-  const configured = isDeliveryConfigured();
   const Heading = standalone ? "h1" : "h2";
 
   return (
@@ -78,7 +79,7 @@ export default function Contact({ standalone = false }: { standalone?: boolean }
                   {SERVICES.map((service) => (
                     <li key={service.id}>
                       <a
-                        href={`/#${service.id}`}
+                        href={`/services#${service.id}`}
                         className="text-[14px] text-pearl/65 transition-colors duration-300 hover:text-lavender"
                       >
                         {service.name}
@@ -89,23 +90,46 @@ export default function Contact({ standalone = false }: { standalone?: boolean }
               </div>
             </Reveal>
 
+            <Reveal delay={0.19}>
+              <div className="mt-10 border-t border-white/[0.07] pt-6">
+                <Eyebrow>Prefer WhatsApp?</Eyebrow>
+                <div className="mt-3">
+                  <a
+                    href={whatsappHref(site.whatsapp.number)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-[15px] text-lavender transition-colors duration-300 hover:text-pearl"
+                  >
+                    {site.whatsapp.display}
+                    <ArrowUpRight
+                      className="h-4 w-4 shrink-0"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                  </a>
+                </div>
+              </div>
+            </Reveal>
+
             {site.email || site.socials.length > 0 ? (
               <Reveal delay={0.2}>
                 <div className="mt-10 border-t border-white/[0.07] pt-6">
                   {site.email ? (
                     <>
                       <Eyebrow>Prefer email?</Eyebrow>
-                      <a
-                        href={`mailto:${site.email}`}
-                        className="mt-3 inline-flex items-center gap-1.5 break-all text-[15px] text-lavender transition-colors duration-300 hover:text-pearl"
-                      >
-                        {site.email}
-                        <ArrowUpRight
-                          className="h-4 w-4 shrink-0"
-                          strokeWidth={1.75}
-                          aria-hidden="true"
-                        />
-                      </a>
+                      <div className="mt-3">
+                        <a
+                          href={`mailto:${site.email}`}
+                          className="inline-flex items-center gap-1.5 break-all text-[15px] text-lavender transition-colors duration-300 hover:text-pearl"
+                        >
+                          {site.email}
+                          <ArrowUpRight
+                            className="h-4 w-4 shrink-0"
+                            strokeWidth={1.75}
+                            aria-hidden="true"
+                          />
+                        </a>
+                      </div>
                     </>
                   ) : null}
 
@@ -132,7 +156,7 @@ export default function Contact({ standalone = false }: { standalone?: boolean }
 
           <div className="lg:col-span-6 lg:col-start-7">
             <Reveal delay={0.1}>
-              <ContactForm configured={configured} contactEmail={site.email} />
+              <ContactForm recordEnquiry={isDeliveryConfigured()} />
             </Reveal>
           </div>
         </div>

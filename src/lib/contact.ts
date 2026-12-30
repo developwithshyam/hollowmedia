@@ -116,3 +116,29 @@ export function composeEnquiryText(values: EnquiryContent): string {
   lines.push("", "Message:", values.message);
   return lines.join("\n");
 }
+
+/**
+ * Natural-language enquiry for WhatsApp, written in the visitor's voice:
+ * "Hi, I am Asha. I am looking for Branding for Acme. ..."
+ */
+export function composeWhatsAppText(values: EnquiryContent): string {
+  const name = values.name.trim();
+  const company = values.company.trim();
+  const budget = values.budget.trim();
+  const lines: string[] = [
+    `Hi, I am ${name}.`,
+    `I am looking for ${values.service.trim()}${
+      company ? ` for ${company}` : ""
+    }.`,
+  ];
+  if (budget) lines.push(`My budget is ${budget}.`);
+  lines.push("", values.message.trim(), "", `Email: ${values.email.trim()}`);
+  return lines.join("\n");
+}
+
+/** `https://wa.me/<digits>?text=<message>` — works on desktop and mobile. */
+export function whatsappHref(number: string, text?: string): string {
+  const digits = number.replace(/\D/g, "");
+  const base = `https://wa.me/${digits}`;
+  return text ? `${base}?text=${encodeURIComponent(text)}` : base;
+}

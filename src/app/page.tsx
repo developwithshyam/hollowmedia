@@ -25,11 +25,11 @@ export default function Home() {
     <>
       <Hero />
       <Intro />
-      <Ticker />
-      <Work />
+      {/*<Ticker />*/}
+      {/*<Work />*/}
       <Services />
       <Principles />
-      <Approach />
+      {/*<Approach />*/}
       <About />
       <Statement />
       <Contact />

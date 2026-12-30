@@ -8,6 +8,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/cn";
 import { buttonClass } from "@/components/ui/buttonStyles";
+import BrandMark from "@/components/ui/BrandMark";
 import { EASE_SOFT } from "@/lib/motion";
 
 const menuVariants = {
@@ -55,20 +56,35 @@ export default function Navbar() {
   const { scrollYProgress } = useScroll();
 
   useEffect(() => {
+    lastY.current = window.scrollY;
+    let userScrollAt = -Infinity;
+    const markUser = () => {
+      userScrollAt = performance.now();
+    };
     const onScroll = () => {
       const y = window.scrollY;
       setScrolled(y > 24);
 
       const delta = y - lastY.current;
-      if (y > 160 && delta > 6) setHidden(true);
-      else if (delta < -6 || y <= 160) setHidden(false);
       lastY.current = y;
+
+      // Only hide when the person scrolls. Anchor jumps, deep links and history
+      // restoration also fire scroll events, but the bar should stay put.
+      const userDriven = performance.now() - userScrollAt < 200;
+      if (userDriven && y > 160 && delta > 6) setHidden(true);
+      else if (delta < -6 || y <= 160) setHidden(false);
     };
     const frame = window.requestAnimationFrame(onScroll);
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("wheel", markUser, { passive: true });
+    window.addEventListener("touchmove", markUser, { passive: true });
+    window.addEventListener("keydown", markUser);
     return () => {
       window.cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("wheel", markUser);
+      window.removeEventListener("touchmove", markUser);
+      window.removeEventListener("keydown", markUser);
     };
   }, []);
 
@@ -142,9 +158,20 @@ export default function Navbar() {
               href="/"
               onClick={close}
               aria-label="Hollow Media — home"
-              className="justify-self-start font-display text-[13px] font-semibold uppercase tracking-[0.22em] text-pearl transition-colors duration-300 hover:text-lavender md:text-sm"
+              className="group flex items-center gap-2.5 justify-self-start pl-0.5"
             >
-              Hollow <span className="text-lavender">Media</span>
+              <BrandMark
+                className="h-8 text-pearl transition-colors duration-300 group-hover:text-lavender md:h-9"
+                ringId="hollow-ring-nav"
+              />
+              <span className="flex flex-col gap-1">
+                <span className="font-display text-[13px] font-bold uppercase leading-none tracking-[0.14em] text-pearl transition-colors duration-300 group-hover:text-lavender md:text-sm">
+                  Hollow
+                </span>
+                <span className="font-display text-[0.56rem] font-semibold uppercase leading-none tracking-[0.22em] text-lavender md:text-[0.6rem]">
+                  Media
+                </span>
+              </span>
             </Link>
 
             <nav aria-label="Primary" className="hidden lg:block">

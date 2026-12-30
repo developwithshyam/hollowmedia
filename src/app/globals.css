@@ -294,19 +294,6 @@
 
 /* Gentle drift for the principles wall, and a slow breath for the contact
    aurora — both are ambient only and disabled for reduced motion. */
-.card-drift {
-  animation: card-drift 12s ease-in-out infinite;
-}
-
-@keyframes card-drift {
-  0%,
-  100% {
-    transform: translate3d(0, -3px, 0);
-  }
-  50% {
-    transform: translate3d(0, 3px, 0);
-  }
-}
 
 .contact-aurora {
   animation: contact-aurora 14s ease-in-out infinite;
@@ -470,6 +457,58 @@
   }
 }
 
+/* Services — neon icon tiles: a light sweep travels around the border while
+   the glyph and its glow breathe. */
+.service-tile-sweep {
+  animation: service-sweep 6s linear infinite;
+  animation-delay: var(--neon-delay, 0s);
+  will-change: transform;
+}
+
+@keyframes service-sweep {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.service-glow {
+  animation: service-glow 5s ease-in-out infinite;
+  animation-delay: var(--neon-delay, 0s);
+}
+
+@keyframes service-glow {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.08);
+  }
+}
+
+.service-glyph {
+  filter: drop-shadow(0 0 5px rgba(194, 154, 242, 0.85))
+    drop-shadow(0 0 14px rgba(113, 52, 184, 0.6));
+  animation: service-glyph 5s ease-in-out infinite;
+  animation-delay: var(--neon-delay, 0s);
+}
+
+@keyframes service-glyph {
+  0%,
+  100% {
+    opacity: 0.88;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.service-card:hover .service-tile-sweep {
+  animation-duration: 2.2s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -487,8 +526,10 @@
   .scroll-dot,
   .object-float,
   .globe-turn,
-  .card-drift,
-  .contact-aurora {
+  .contact-aurora,
+  .service-tile-sweep,
+  .service-glow,
+  .service-glyph {
     animation: none !important;
   }
 
@@ -501,6 +542,25 @@
     position: relative;
     height: auto;
     min-height: 100svh;
+  }
+
+  .principles-track {
+    height: auto;
+  }
+
+  .principles-stage {
+    position: relative;
+    height: auto;
+    min-height: 100svh;
+  }
+
+  .principles-brick {
+    transform: none !important;
+  }
+
+  .principles-foundation {
+    transform: none !important;
+    opacity: 1 !important;
   }
 
   .statement-marks,

@@ -1,111 +1,116 @@
+import type { ServiceIconName } from "@/components/ui/ServiceIcon";
+
 export type Service = {
   number: string;
   id: string;
   name: string;
   tagline: string;
-  items: string[];
-  image: { src: string; alt: string; width: number; height: number };
+  description: string;
+  deliverables: string[];
+  icon: ServiceIconName;
 };
 
 export const SERVICES: Service[] = [
   {
     number: "01",
-    id: "brand-design",
-    name: "Brand & Design",
-    tagline: "Identities that leave an impression.",
-    items: [
-      "Brand strategy",
-      "Visual identity",
-      "Graphic design",
+    id: "branding",
+    name: "Branding",
+    tagline: "Identity systems that leave an impression.",
+    description:
+      "Strategy, identity and voice built as one system — so every touchpoint feels unmistakably yours.",
+    deliverables: [
+      "Brand strategy & positioning",
+      "Logo & visual identity",
+      "Brand guidelines",
+      "Naming & verbal identity",
       "Art direction",
-      "Packaging and print",
-      "Campaign design",
+      "Brand templates & assets",
     ],
-    image: {
-      src: "/assets/service-brand-design.webp",
-      alt: "Sculptural chrome plate with a hollow circular aperture floating in a violet void",
-      width: 1600,
-      height: 2000,
-    },
+    icon: "branding",
   },
   {
     number: "02",
-    id: "film-photography",
-    name: "Film & Photography",
-    tagline: "Stories worth experiencing.",
-    items: [
-      "Video production",
-      "Commercial films",
-      "Product photography",
-      "Creative direction",
-      "Editing and post-production",
+    id: "graphics-designing",
+    name: "Graphics Designing",
+    tagline: "Visuals that make every message land.",
+    description:
+      "Editorial, packaging and campaign design that turns every message into something worth looking at.",
+    deliverables: [
+      "Editorial & print design",
+      "Packaging & labels",
+      "Campaign visuals",
+      "Illustration & iconography",
+      "Decks & presentations",
       "Motion graphics",
     ],
-    image: {
-      src: "/assets/service-film-photography.webp",
-      alt: "Cinematic chrome aperture ring with a translucent glass lens in a dark void",
-      width: 1600,
-      height: 2000,
-    },
+    icon: "graphics",
   },
   {
     number: "03",
-    id: "digital-development",
-    name: "Digital & Development",
-    tagline: "Experiences engineered for possibility.",
-    items: [
-      "Website design",
-      "Web development",
-      "Custom software",
-      "E-commerce",
-      "Web applications",
-      "UI/UX design",
+    id: "digital-marketing",
+    name: "Digital Marketing",
+    tagline: "Campaigns that reach the people who matter.",
+    description:
+      "Campaigns, content and channels planned around real audiences and measured against real outcomes.",
+    deliverables: [
+      "Campaign strategy",
+      "Social media management",
+      "Paid advertising",
+      "Content & copywriting",
+      "Email marketing",
+      "Analytics & reporting",
     ],
-    image: {
-      src: "/assets/service-digital-development.webp",
-      alt: "Stacked translucent glass cubes with chrome edges floating in a violet void",
-      width: 1600,
-      height: 2000,
-    },
+    icon: "marketing",
   },
   {
     number: "04",
-    id: "marketing-social",
-    name: "Marketing & Social",
-    tagline: "Creative that moves people.",
-    items: [
-      "Digital marketing",
-      "Social media management",
-      "Content strategy",
-      "Paid advertising",
-      "Campaign management",
-      "Creative content production",
+    id: "web-development",
+    name: "Web Development",
+    tagline: "Fast, expressive websites and products.",
+    description:
+      "Fast, accessible websites and digital products — designed to feel effortless and built to scale.",
+    deliverables: [
+      "UX & interface design",
+      "Next.js & React development",
+      "E-commerce & CMS",
+      "Motion & WebGL",
+      "Performance & accessibility",
+      "Hosting & maintenance",
     ],
-    image: {
-      src: "/assets/service-marketing-social.webp",
-      alt: "Orbiting chrome rings and shards around an iridescent sphere in a dark void",
-      width: 1600,
-      height: 2000,
-    },
+    icon: "web",
   },
   {
     number: "05",
-    id: "automation-innovation",
-    name: "Automation & Innovation",
-    tagline: "Make possibilities work smarter.",
-    items: [
-      "Business automation",
-      "Workflow systems",
-      "AI integrations",
-      "Process optimization",
-      "Custom integrations",
-      "Digital transformation",
+    id: "seo-geo",
+    name: "SEO & GEO",
+    tagline: "Found on search engines and in AI answers.",
+    description:
+      "Be found on search engines and cited in AI answers, with technical rigor and content that earns its place.",
+    deliverables: [
+      "Technical SEO audit",
+      "Keyword & intent research",
+      "On-page optimization",
+      "Generative engine optimization",
+      "Local & international SEO",
+      "Reporting & roadmaps",
     ],
-    image: {
-      src: "/assets/service-automation-innovation.webp",
-      alt: "Interconnected chrome lattice and spheres forming a geometric network in a dark void",
-      width: 1600,
-      height: 2000,
-    },
+    icon: "seo",
+  },
+  {
+    number: "06",
+    id: "automations",
+    name: "Automations",
+    tagline: "Workflows and AI that run themselves.",
+    description:
+      "Connect the tools you already use and let workflows, data and AI handle the repetition.",
+    deliverables: [
+      "Workflow automation",
+      "CRM & lead pipelines",
+      "AI assistants & chatbots",
+      "API integrations",
+      "Internal tools & dashboards",
+      "Ongoing optimization",
+    ],
+    icon: "automation",
   },
 ];
