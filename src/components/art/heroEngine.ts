@@ -138,12 +138,14 @@ export function initScene(canvas: HTMLCanvasElement, host: HTMLElement): () => v
 
   const renderer = new THREE.WebGLRenderer({
     canvas,
-    antialias: true,
+    // Full-screen quad: MSAA buys nothing, and the liquid is soft anyway.
+    antialias: false,
     alpha: false,
     powerPreference: "high-performance",
   });
   renderer.setClearColor(0x08060d, 1);
-  const dpr = Math.min(window.devicePixelRatio || 1, small ? 1.25 : 1.5);
+  // A slowly drifting liquid reads identically at a lower buffer resolution.
+  const dpr = Math.min(window.devicePixelRatio || 1, small ? 1 : 1.25);
   renderer.setPixelRatio(dpr);
 
   const scene = new THREE.Scene();
@@ -224,13 +226,21 @@ export function initScene(canvas: HTMLCanvasElement, host: HTMLElement): () => v
   let running = false;
   let clockTime = 0;
   let lastNow = 0;
+  let lastDraw = 0;
   let inView = true;
+  // The flow is slow and soft; 30fps is indistinguishable and halves GPU work.
+  const FRAME_MS = 1000 / 30;
 
   const frame = (now: number) => {
     raf = 0;
     if (!running) return;
+    if (lastDraw && now - lastDraw < FRAME_MS - 2) {
+      raf = window.requestAnimationFrame(frame);
+      return;
+    }
     const dt = lastNow ? Math.min(0.05, (now - lastNow) / 1000) : 0.016;
     lastNow = now;
+    lastDraw = now;
     clockTime += dt;
     draw(clockTime, dt);
     raf = window.requestAnimationFrame(frame);
@@ -240,6 +250,7 @@ export function initScene(canvas: HTMLCanvasElement, host: HTMLElement): () => v
     if (reduce || running || document.hidden || !inView) return;
     running = true;
     lastNow = 0;
+    lastDraw = 0;
     raf = window.requestAnimationFrame(frame);
   };
 

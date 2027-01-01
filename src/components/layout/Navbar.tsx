@@ -148,10 +148,10 @@ export default function Navbar() {
         <div className="container-x">
           <div
             className={cn(
-              "grid grid-cols-[1fr_auto] items-center gap-3 rounded-full border py-2 pl-5 pr-2 backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-500 md:pl-6 lg:grid-cols-[1fr_auto_1fr]",
+              "grid grid-cols-[1fr_auto] items-center gap-3 rounded-full border py-2 pl-5 pr-2 transition-[background-color,border-color,box-shadow] duration-500 md:pl-6 lg:grid-cols-[1fr_auto_1fr]",
               scrolled || open
-                ? "border-white/10 bg-void/80 shadow-[0_24px_70px_-30px_rgba(8,6,13,0.95)]"
-                : "border-white/[0.07] bg-void/45"
+                ? "border-white/10 bg-void/90 shadow-[0_24px_70px_-30px_rgba(8,6,13,0.95)]"
+                : "border-white/[0.07] bg-void/55"
             )}
           >
             <Link
@@ -236,7 +236,7 @@ export default function Navbar() {
           <m.div
             id="mobile-menu"
             key="mobile-menu"
-            className="fixed inset-0 z-40 flex flex-col bg-void/95 backdrop-blur-2xl lg:hidden"
+            className="fixed inset-0 z-40 flex flex-col bg-void/95 lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

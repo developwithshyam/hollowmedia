@@ -36,7 +36,7 @@ export default function CursorGlow() {
   return (
     <m.div
       aria-hidden="true"
-      className="cursor-glow pointer-events-none fixed left-0 top-0 z-[55] h-[62vmax] w-[62vmax] -ml-[31vmax] -mt-[31vmax] rounded-full mix-blend-screen [background:radial-gradient(circle,rgba(150,86,216,0.13)_0%,rgba(113,52,184,0.06)_36%,transparent_68%)]"
+      className="cursor-glow pointer-events-none fixed left-0 top-0 z-[55] h-[52vmax] w-[52vmax] -ml-[26vmax] -mt-[26vmax] rounded-full [background:radial-gradient(circle,rgba(150,86,216,0.15)_0%,rgba(113,52,184,0.06)_36%,transparent_68%)]"
       style={{ x: sx, y: sy }}
     />
   );

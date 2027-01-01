@@ -36,15 +36,16 @@ export default function Contact({ standalone = false }: { standalone?: boolean }
           : "py-24 md:py-36 lg:py-44"
       )}
     >
-      {/* Blurred campaign render — Stokt's out-of-focus CTA background. */}
+      {/* Soft out-of-focus campaign glow. The blur is baked into a tiny
+          pre-blurred asset so the browser never filters a full-screen image. */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <Image
-          src="/assets/campaign-visual.webp"
+          src="/assets/campaign-visual-blur.webp"
           alt=""
           fill
           sizes="100vw"
-          quality={75}
-          className="scale-110 object-cover opacity-40 blur-2xl"
+          quality={60}
+          className="object-cover opacity-45"
         />
         <div className="absolute inset-0 bg-linear-to-b from-void via-void/70 to-void" />
         <div className="contact-aurora absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_75%_20%,rgba(113,52,184,0.25),transparent_70%)]" />

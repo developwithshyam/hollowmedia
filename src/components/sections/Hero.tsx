@@ -45,8 +45,8 @@ export default function Hero() {
     target: sectionRef,
     offset: ["start start", "end start"],
   });
-  const sceneY = useTransform(scrollYProgress, [0, 1], ["0%", "10%"]);
-  const sceneScale = useTransform(scrollYProgress, [0, 1], [1, 1.06]);
+  // The WebGL backdrop is left untransformed: scaling or moving a full-screen
+  // canvas forces a texture resample every scroll frame. The copy still drifts.
   const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "-9%"]);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.72], [1, 0]);
 
@@ -58,12 +58,9 @@ export default function Hero() {
     >
       <div className="relative isolate flex min-h-[calc(100svh-0.5rem)] flex-col overflow-hidden rounded-[1.5rem] bg-deep md:min-h-[calc(100svh-0.75rem)] md:rounded-[2rem]">
         {/* Flowing liquid backdrop */}
-        <m.div
-          className="absolute inset-0 -z-10"
-          style={reduce ? undefined : { y: sceneY, scale: sceneScale }}
-        >
+        <div className="absolute inset-0 -z-10">
           <HeroScene />
-        </m.div>
+        </div>
 
         {/* Scrims that keep the centred type readable over the flow */}
         <div

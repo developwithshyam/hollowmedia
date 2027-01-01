@@ -29,25 +29,41 @@ const STAGGER_MOBILE = 0.07;
  */
 export default function Intro() {
   const trackRef = useRef<HTMLElement>(null);
+  const lastP = useRef(-1);
+  const lastFlags = useRef("");
+  const mobileQuery = useRef<MediaQueryList | null>(null);
   const { scrollYProgress } = useScroll({
     target: trackRef,
     offset: ["start start", "end end"],
   });
 
+  // Quantize progress to 1/500 steps and skip no-op writes: the CSS variables
+  // drive sixteen word opacities, so each write invalidates the whole track.
   const sync = useCallback((value: number) => {
     const track = trackRef.current;
     if (!track) return;
 
-    track.style.setProperty("--p", value.toFixed(4));
+    const p = Math.round(value * 500) / 500;
+    if (p !== lastP.current) {
+      lastP.current = p;
+      track.style.setProperty("--p", p.toFixed(3));
+    }
 
-    const stagger = window.matchMedia("(max-width: 768px)").matches
+    mobileQuery.current ??= window.matchMedia("(max-width: 768px)");
+    const stagger = mobileQuery.current.matches
       ? STAGGER_MOBILE
       : STAGGER_DESKTOP;
     const wordsEnd = (WORDS.length - 1) * stagger + 0.5;
     const t = value * (wordsEnd + 1.5);
 
-    track.toggleAttribute("data-marks", t >= wordsEnd - 0.4);
-    track.toggleAttribute("data-cta", t >= wordsEnd + 0.2);
+    const flags = [
+      t >= wordsEnd - 0.4 ? "m" : "",
+      t >= wordsEnd + 0.2 ? "c" : "",
+    ].join("");
+    if (flags === lastFlags.current) return;
+    lastFlags.current = flags;
+    track.toggleAttribute("data-marks", flags.includes("m"));
+    track.toggleAttribute("data-cta", flags.includes("c"));
   }, []);
 
   useMotionValueEvent(scrollYProgress, "change", sync);

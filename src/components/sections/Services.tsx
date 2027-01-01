@@ -41,12 +41,11 @@ const gridStagger: Variants = {
 };
 
 const cardVariants: Variants = {
-  hidden: { opacity: 0, y: 46, scale: 0.96, filter: "blur(10px)" },
+  hidden: { opacity: 0, y: 46, scale: 0.96 },
   show: {
     opacity: 1,
     y: 0,
     scale: 1,
-    filter: "blur(0px)",
     transition: {
       duration: 0.85,
       ease: EASE_OUT_EXPO,
@@ -116,7 +115,7 @@ export default function Services() {
       <m.div
         aria-hidden="true"
         style={reduce ? undefined : { y: bloomY }}
-        className="pointer-events-none absolute -right-40 top-1/3 h-[26rem] w-[26rem] rounded-full bg-soft-violet/10 blur-[120px]"
+        className="pointer-events-none absolute -right-40 top-1/3 h-[44rem] w-[44rem] rounded-full bg-[radial-gradient(closest-side,rgba(150,86,216,0.11)_0%,rgba(113,52,184,0.05)_40%,transparent_74%)]"
       />
 
       <div className="container-x relative w-full">

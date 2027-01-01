@@ -124,7 +124,7 @@ function DeckCard({
               {cardTags(project).map((tag) => (
                 <li
                   key={tag}
-                  className="label rounded-full border border-white/15 bg-void/35 px-2.5 py-1 text-[9px] text-pearl/80 backdrop-blur-md md:px-3 md:text-[10px]"
+                  className="label rounded-full border border-white/15 bg-void/70 px-2.5 py-1 text-[9px] text-pearl/80 md:px-3 md:text-[10px]"
                 >
                   {tag}
                 </li>
@@ -132,7 +132,7 @@ function DeckCard({
             </ul>
           </div>
           <span
-            className="mb-1 hidden h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/20 bg-void/30 text-pearl backdrop-blur-md transition-colors duration-500 group-hover:border-lavender group-hover:bg-lavender group-hover:text-void sm:flex"
+            className="mb-1 hidden h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/20 bg-void/60 text-pearl transition-colors duration-500 group-hover:border-lavender group-hover:bg-lavender group-hover:text-void sm:flex"
             aria-hidden="true"
           >
             <ArrowUpRight
@@ -162,15 +162,29 @@ export default function Work() {
     offset: ["start start", "end end"],
   });
 
-  const sync = useCallback((progress: number) => {
-    const cards = cardRefs.current;
-    const first = cards[0];
+  // Card geometry is measured on mount/resize only — reading offsetHeight in
+  // the scroll handler would force a layout after every frame's style writes.
+  const metrics = useRef({ cardH: 0, peek: 0, exitDist: 0 });
+  const lastPointer = useRef(-1);
+  const measure = useCallback(() => {
+    const first = cardRefs.current[0];
     if (!first) return;
-
     const cardH = first.offsetHeight;
     const vh = window.innerHeight;
     const peek = Math.min(18, Math.max(10, vh * 0.02));
-    const exitDist = Math.max(2 * cardH - peek, vh);
+    metrics.current = {
+      cardH,
+      peek,
+      exitDist: Math.max(2 * cardH - peek, vh),
+    };
+  }, []);
+
+  const sync = useCallback((progress: number) => {
+    const cards = cardRefs.current;
+    if (!cards[0]) return;
+    if (!metrics.current.cardH) measure();
+    const { cardH, peek, exitDist } = metrics.current;
+    if (!cardH) return;
     const p = Math.max(0, Math.min(1, progress)) * (TOTAL - 1);
     const nextActive = Math.round(p);
 
@@ -190,21 +204,32 @@ export default function Work() {
         y = -(cardH / 2) * (1 - s) - peek * depth;
         hidden = d > MAX_DEPTH;
         o = hidden ? 0 : 1;
+        el.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0) scale(${s.toFixed(4)})`;
       } else {
         const t = Math.min(-d, 1);
         s = 1;
         y = exitDist * Math.pow(t, EXIT_EASE);
         o = t >= 1 ? 0 : 1;
+        hidden = t >= 1;
+        if (!hidden) {
+          el.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0) scale(${s.toFixed(4)})`;
+        }
       }
 
-      el.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0) scale(${s.toFixed(4)})`;
       el.style.opacity = String(o);
       el.style.visibility = hidden ? "hidden" : "visible";
-      el.style.pointerEvents = i === nextActive ? "auto" : "none";
+    }
+
+    if (lastPointer.current !== nextActive) {
+      lastPointer.current = nextActive;
+      for (let i = 0; i < cards.length; i += 1) {
+        const el = cards[i];
+        if (el) el.style.pointerEvents = i === nextActive ? "auto" : "none";
+      }
     }
 
     setActive((prev) => (prev === nextActive ? prev : nextActive));
-  }, []);
+  }, [measure]);
 
   useMotionValueEvent(scrollYProgress, "change", (value) => {
     if (reduced) return;
@@ -221,15 +246,19 @@ export default function Work() {
 
   useEffect(() => {
     if (reduced) return;
+    measure();
     sync(scrollYProgress.get());
-    const onResize = () => sync(scrollYProgress.get());
+    const onResize = () => {
+      measure();
+      sync(scrollYProgress.get());
+    };
     window.addEventListener("resize", onResize);
     window.addEventListener("load", onResize);
     return () => {
       window.removeEventListener("resize", onResize);
       window.removeEventListener("load", onResize);
     };
-  }, [reduced, scrollYProgress, sync]);
+  }, [reduced, scrollYProgress, sync, measure]);
 
   if (reduced) {
     return (

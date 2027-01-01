@@ -36,7 +36,7 @@ export default function ServiceDetails() {
               >
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-electric/20 opacity-0 blur-3xl transition-opacity duration-700 group-hover:opacity-100"
+                  className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(113,52,184,0.28)_0%,rgba(113,52,184,0.1)_45%,transparent_72%)] opacity-0 transition-opacity duration-700 group-hover:opacity-100"
                 />
 
                 <div className="relative flex items-start justify-between gap-4">

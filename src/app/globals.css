@@ -188,14 +188,14 @@
   color: transparent;
 }
 
-/* Fine film grain over the whole page */
+/* Fine film grain over the whole page. Kept as a plain translucent layer
+   (no blend mode) so scrolling never forces a full-viewport blend pass. */
 .grain {
   position: fixed;
   inset: 0;
   z-index: 80;
   pointer-events: none;
-  opacity: 0.05;
-  mix-blend-mode: overlay;
+  opacity: 0.045;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
   background-size: 180px 180px;
 }
@@ -297,18 +297,15 @@
 
 .contact-aurora {
   animation: contact-aurora 14s ease-in-out infinite;
-  transform-origin: 75% 20%;
 }
 
 @keyframes contact-aurora {
   0%,
   100% {
-    opacity: 0.7;
-    transform: scale(1);
+    opacity: 0.65;
   }
   50% {
     opacity: 1;
-    transform: scale(1.12);
   }
 }
 
@@ -321,14 +318,16 @@
   width: 70%;
   height: 55%;
   border-radius: 50%;
+  /* A gradient with soft stops instead of `filter: blur()` + screen blend:
+     same glow, no per-frame filter or full-stage blend pass. */
   background: radial-gradient(
-    ellipse 120% 90% at 0 50%,
-    rgba(160, 74, 230, 0.46) 0%,
-    rgba(132, 44, 196, 0.24) 42%,
-    transparent 70%
+    closest-side,
+    rgba(160, 74, 230, 0.34) 0%,
+    rgba(140, 58, 214, 0.27) 26%,
+    rgba(113, 52, 184, 0.14) 52%,
+    rgba(84, 33, 143, 0.05) 72%,
+    transparent 90%
   );
-  filter: blur(90px);
-  mix-blend-mode: screen;
   pointer-events: none;
 }
 
@@ -342,7 +341,6 @@
     left: 5%;
     width: 90%;
     height: 38%;
-    filter: blur(60px);
   }
 }
 
@@ -404,6 +402,12 @@
   transform-style: preserve-3d;
   animation: globe-turn 24s ease-in-out infinite;
   will-change: transform;
+}
+
+/* The animation is paused whenever the globe is outside the viewport so the
+   CSS 3D dot-matrix costs nothing while scrolled elsewhere. */
+.globe-turn[data-paused] {
+  animation-play-state: paused;
 }
 
 @keyframes globe-turn {
